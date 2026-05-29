@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ricarica Conto — AuraBanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── Layout due colonne ── */
+    body { background: var(--bg); }
+
+    .deposit-layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── PANNELLO SINISTRO — Sommario conto ── */
+    .deposit-left {
+      background: var(--bg2);
+      border-right: 1px solid var(--border2);
+      display: flex;
+      flex-direction: column;
+      padding: 48px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Griglia decorativa */
+    .deposit-left::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Lucore in alto a destra */
+    .deposit-left::after {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+
+    .dl-content { position: relative; z-index: 1; }
+
+    /* Logo */
+    .dep-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--text); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 52px;
+    }
+    .dep-logo .lm {
+      width: 30px; height: 30px;
+      background: var(--grad); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 900; color: #fff;
+    }
+    .dep-logo em { font-style: normal; color: var(--gold); }
+
+    /* Etichetta sezione */
+    .dep-section-tag {
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--gold); text-transform: uppercase;
+      letter-spacing: 0.12em; margin-bottom: 10px;
+    }
+
+    .dep-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--text); line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .dep-sub {
+      font-size: 0.85rem; color: var(--text2);
+      line-height: 1.7; margin-bottom: 40px;
+      max-width: 340px;
+    }
+
+    /* Card saldo attuale */
+    .balance-summary {
+      background: linear-gradient(135deg, #1A1208, #241808);
+      border: 1px solid rgba(201,168,76, 0.25);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      position: relative; overflow: hidden;
+    }
+    .balance-summary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 100% 80% at 80% 0%, rgba(201,168,76,0.08), transparent);
+    }
+    .bs-label {
+      font-size: 0.7rem; font-weight: 700;
+      color: rgba(201,168,76,0.6); text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 6px;
+      position: relative; z-index: 1;
+    }
+    .bs-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--text); line-height: 1;
+      position: relative; z-index: 1;
+    }
+    .bs-amount span { font-size: 1.2rem; color: var(--gold); margin-right: 3px; }
+    .bs-iban {
+      font-size: 0.75rem; color: rgba(201,168,76,0.5);
+      margin-top: 12px; font-family: 'Courier New', monospace;
+      letter-spacing: 0.04em; position: relative; z-index: 1;
+    }
+
+    /* Features del deposito */
+    .dep-features {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .dep-feature {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .dep-feature-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(201,168,76, 0.08);
+      border: 1px solid rgba(201,168,76, 0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; flex-shrink: 0;
+    }
+    .dep-feature-text strong {
+      display: block; font-size: 0.84rem;
+      font-weight: 600; color: var(--text); margin-bottom: 2px;
+    }
+    .dep-feature-text p {
+      font-size: 0.77rem; color: var(--text2); line-height: 1.5;
+    }
+
+    /* Footer del pannello sinistro */
+    .dep-left-footer {
+      margin-top: auto; padding-top: 36px;
+      position: relative; z-index: 1;
+    }
+    .dep-back-link {
+      font-size: 0.8rem; color: var(--text3);
+      text-decoration: none; display: inline-flex;
+      align-items: center; gap: 6px; transition: var(--t-fast);
+    }
+    .dep-back-link:hover { color: var(--gold); }
+
+    /* ── PANNELLO DESTRO — Formulario ── */
+    .deposit-right {
+      display: flex;
+      align-items: center; justify-content: center;
+      padding: 48px 60px;
+      background: var(--bg);
+      overflow-y: auto;
+    }
+
+    .deposit-form-box {
+      width: 100%; max-width: 420px;
+    }
+
+    .form-header {
+      margin-bottom: 32px;
+    }
+    .form-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .form-header-line {
+      width: 36px; height: 2px;
+      background: var(--grad); border-radius: 2px; margin: 10px 0 12px;
+    }
+    .form-header p { font-size: 0.85rem; color: var(--text2); }
+
+    /* Griglia importi rapidi */
+    .amounts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-bottom: 20px;
+    }
+    .amt-btn {
+      padding: 14px 10px;
+      background: var(--surf);
+      border: 1px solid var(--border2);
+      border-radius: var(--r-md);
+      font-size: 0.92rem; font-weight: 700;
+      color: var(--text2); cursor: pointer;
+      transition: var(--t-med); text-align: center;
+      font-family: 'Inter', sans-serif;
+      position: relative; overflow: hidden;
+    }
+    .amt-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--grad); opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .amt-btn:hover {
+      border-color: rgba(201,168,76, 0.30);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .amt-btn.selected {
+      background: rgba(201,168,76, 0.08);
+      border-color: rgba(201,168,76, 0.35);
+      color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(201,168,76, 0.10);
+    }
+    .amt-sublabel {
+      display: block; font-size: 0.65rem;
+      font-weight: 500; color: var(--text3);
+      margin-top: 3px;
+    }
+    .amt-btn.selected .amt-sublabel { color: rgba(201,168,76,0.7); }
+
+    /* Campo importo personalizzato */
+    .custom-amount-section {
+      background: var(--surf);
+      border: 1px solid var(--border2);
+      border-radius: var(--r-md);
+      padding: 16px; margin-bottom: 20px;
+      transition: var(--t-fast);
+    }
+    .custom-amount-section.active {
+      border-color: rgba(201,168,76, 0.25);
+      background: rgba(201,168,76, 0.03);
+    }
+
+    /* Riepilogo importo selezionato */
+    .amount-preview {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      background: rgba(45,212,191, 0.05);
+      border: 1px solid rgba(45,212,191, 0.15);
+      border-radius: var(--r-md);
+      margin-bottom: 20px;
+    }
+    .amount-preview-label {
+      font-size: 0.8rem; font-weight: 600; color: var(--text2);
+    }
+    .amount-preview-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--teal);
+    }
+
+    /* Badge sicurezza */
+    .security-badges {
+      display: flex; justify-content: center;
+      gap: 16px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .sec-badge {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; color: var(--text3); font-weight: 500;
+    }
+
+    /* Vista successo pagamento */
+    .payment-success {
+      display: none; text-align: center;
+      animation: slideUp 0.4s ease;
+    }
+    .payment-success.show { display: block; }
+
+    .payment-cancel {
+      display: none; text-align: center;
+      animation: slideUp 0.4s ease;
+    }
+    .payment-cancel.show { display: block; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .deposit-layout { grid-template-columns: 1fr; }
+      .deposit-left { display: none; }
+      .deposit-right { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- Gestione rientro da Stripe — mostrata prima del layout -->
+<div id="stripeResultOverlay" style="display:none; position:fixed; inset:0; background:var(--bg); z-index:999; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; padding:20px; text-align:center;">
+  <div class="spinner spinner-lg"></div>
+  <p style="font-size:0.88rem; color:var(--text2);">Elaborazione pagamento in corso…</p>
+</div>
+
+<div class="deposit-layout" id="mainLayout">
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- PANNELLO SINISTRO                               -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div class="deposit-left">
+    <div class="dl-content">
+
+      <a href="dashboard.html" class="dep-logo">
+        <div class="lm">A</div>
+        Aura<em>Banca</em>
+      </a>
+
+      <div class="dep-section-tag">✦ Ricarica conto</div>
+      <h1 class="dep-title">Aggiungi fondi<br/>al tuo conto</h1>
+      <p class="dep-sub">
+        Ricarica il tuo conto AuraBanca in pochi secondi con carta di credito o debito.
+        Il pagamento è sicuro e gestito da Stripe.
+      </p>
+
+      <!-- Saldo attuale -->
+      <div class="balance-summary">
+        <div class="bs-label">Saldo attuale</div>
+        <div class="bs-amount">
+          <span>€</span><span id="currentBalance">—</span>
+        </div>
+        <div class="bs-iban" id="currentIban">Caricamento…</div>
+      </div>
+
+      <!-- Funzionalità del deposito -->
+      <ul class="dep-features">
+        <li class="dep-feature">
+          <div class="dep-feature-icon">⚡</div>
+          <div class="dep-feature-text">
+            <strong>Accredito immediato</strong>
+            <p>I fondi sono disponibili sul tuo conto entro pochi secondi dal pagamento.</p>
+          </div>
+        </li>
+        <li class="dep-feature">
+          <div class="dep-feature-icon">🔒</div>
+          <div class="dep-feature-text">
+            <strong>Pagamento sicuro</strong>
+            <p>Tecnologia PCI DSS Level 1 powered by Stripe. I tuoi dati della carta sono al sicuro.</p>
+          </div>
+        </li>
+        <li class="dep-feature">
+          <div class="dep-feature-icon">💳</div>
+          <div class="dep-feature-text">
+            <strong>Tutte le carte accettate</strong>
+            <p>Visa, Mastercard, American Express, carta prepagata e molto altro.</p>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+
+    <div class="dep-left-footer">
+      <a href="dashboard.html" class="dep-back-link">← Torna al dashboard</a>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- PANNELLO DESTRO — Formulario di deposito        -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div class="deposit-right">
+    <div class="deposit-form-box">
+
+      <!-- Vista del formulario di deposito -->
+      <div id="depositFormView">
+
+        <div class="form-header">
+          <h2>Seleziona l'importo</h2>
+          <div class="form-header-line"></div>
+          <p>Scegli un importo preimpostato o inseriscine uno personalizzato.</p>
+        </div>
+
+        <div class="alert" id="depositPageAlert"></div>
+
+        <!-- Griglia importi rapidi -->
+        <div class="form-group">
+          <label class="form-label" style="margin-bottom:12px;">Importi consigliati</label>
+          <div class="amounts-grid">
+            <button class="amt-btn" onclick="selectAmt(50, this)">
+              €50
+              <span class="amt-sublabel">Ricarica base</span>
+            </button>
+            <button class="amt-btn" onclick="selectAmt(100, this)">
+              €100
+              <span class="amt-sublabel">Più comune</span>
+            </button>
+            <button class="amt-btn" onclick="selectAmt(250, this)">
+              €250
+              <span class="amt-sublabel">Risparmio</span>
+            </button>
+            <button class="amt-btn" onclick="selectAmt(500, this)">
+              €500
+              <span class="amt-sublabel">Gestione spese</span>
+            </button>
+            <button class="amt-btn" onclick="selectAmt(1000, this)">
+              €1.000
+              <span class="amt-sublabel">Budget mensile</span>
+            </button>
+            <button class="amt-btn" onclick="selectAmt(2500, this)">
+              €2.500
+              <span class="amt-sublabel">Investimento</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Campo importo personalizzato -->
+        <div class="custom-amount-section" id="customSection">
+          <label class="form-label" style="margin-bottom:8px;">Importo personalizzato (€)</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">€</span>
+            <input
+              type="number"
+              class="form-input"
+              id="depositAmountInput"
+              placeholder="Inserisci importo (min. €10)"
+              min="10" max="50000" step="1"
+              oninput="onCustomAmountInput(this.value)"
+            />
+          </div>
+          <div style="font-size:0.72rem; color:var(--text3); margin-top:6px; display:flex; justify-content:space-between;">
+            <span>Minimo: €10</span>
+            <span>Massimo: €50.000</span>
+          </div>
+        </div>
+
+        <!-- Anteprima importo selezionato -->
+        <div class="amount-preview" id="amountPreview" style="display:none;">
+          <span class="amount-preview-label">Importo da ricaricare:</span>
+          <span class="amount-preview-val" id="amountPreviewVal">€0,00</span>
+        </div>
+
+        <!-- Nota sulle commissioni -->
+        <div style="padding:12px 14px; background:rgba(201,168,76,0.04); border:1px solid rgba(201,168,76,0.10); border-radius:var(--r-md); margin-bottom:20px; font-size:0.78rem; color:var(--text2); display:flex; align-items:flex-start; gap:8px;">
+          <span>ℹ️</span>
+          <span>Nessuna commissione per il deposito. L'importo verrà accreditato integralmente sul tuo conto AuraBanca.</span>
+        </div>
+
+        <!-- Pulsante di pagamento -->
+        <button
+          class="btn btn-primary btn-full btn-lg"
+          id="depositPageBtn"
+          onclick="handleDepositPage()"
+          disabled
+        >
+          <span id="depositPageBtnTxt">Seleziona un importo</span>
+          <div class="spinner" id="depositPageSpin" style="display:none;"></div>
+        </button>
+
+        <!-- Badge sicurezza -->
+        <div class="security-badges">
+          <div class="sec-badge">🔒 <span>SSL 256-bit</span></div>
+          <div class="sec-badge">💳 <span>Powered by Stripe</span></div>
+          <div class="sec-badge">🛡️ <span>PCI DSS</span></div>
+        </div>
+
+      </div>
+
+      <!-- ══ Vista successo ══ -->
+      <div class="payment-success" id="successView">
+        <div style="width:80px; height:80px; border-radius:50%; background:rgba(45,212,191,0.08); border:2px solid rgba(45,212,191,0.20); display:flex; align-items:center; justify-content:center; font-size:2.2rem; margin:0 auto 20px;">
+          ✅
+        </div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--text); margin-bottom:10px;">
+          Ricarica completata!
+        </h2>
+        <p style="font-size:0.88rem; color:var(--text2); line-height:1.65; margin-bottom:8px;">
+          Il tuo conto è stato ricaricato di
+        </p>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:700; color:var(--teal); margin-bottom:24px;" id="successAmount">
+          €0,00
+        </div>
+        <div style="background:rgba(45,212,191,0.05); border:1px solid rgba(45,212,191,0.12); border-radius:var(--r-md); padding:14px; margin-bottom:28px;">
+          <div style="font-size:0.82rem; color:var(--text2);">
+            Nuovo saldo disponibile:
+            <strong style="color:var(--teal); margin-left:6px;" id="newBalance">€ —</strong>
+          </div>
+        </div>
+        <a href="dashboard.html" class="btn btn-primary btn-full btn-lg">
+          ← Torna al dashboard
+        </a>
+      </div>
+
+      <!-- ══ Vista annullamento ══ -->
+      <div class="payment-cancel" id="cancelView">
+        <div style="width:80px; height:80px; border-radius:50%; background:rgba(201,168,76,0.06); border:2px solid rgba(201,168,76,0.15); display:flex; align-items:center; justify-content:center; font-size:2.2rem; margin:0 auto 20px;">
+          ↩
+        </div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--text); margin-bottom:10px;">
+          Pagamento annullato
+        </h2>
+        <p style="font-size:0.88rem; color:var(--text2); line-height:1.65; margin-bottom:28px;">
+          Il pagamento è stato annullato. Nessun importo è stato addebitato.<br/>
+          Puoi riprovare quando vuoi.
+        </p>
+        <button class="btn btn-primary btn-full" onclick="showFormView()">
+          Riprova →
+        </button>
+        <div style="margin-top:14px;">
+          <a href="dashboard.html" style="font-size:0.8rem; color:var(--text3);">Torna al dashboard</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =============================================================
+   Page de dépôt dédiée AuraBanca
+   - Sélection d'un montant (rapide ou personnalisé)
+   - Création d'une session Stripe Checkout
+   - Gestion du retour depuis Stripe (success/cancel)
+   ============================================================= */
+
+const API_BASE = window.API_BASE || 'https://aurabanca-backend.onrender.com/api/v1';
+
+// Montant actuellement sélectionné en centimes
+let selectedAmount = 0;
+
+/* ── Point d'entrée ───────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  // Vérifie l'authentification
+  const token = localStorage.getItem('token');
+  if (!token) { window.location.href = 'login.html'; return; }
+
+  // Charge le solde actuel
+  fetchCurrentBalance();
+
+  // Vérifie si on revient de Stripe
+  const params = new URLSearchParams(window.location.search);
+  const result = params.get('result');
+
+  if (result === 'success') {
+    handleStripeSuccess(params);
+  } else if (result === 'cancel') {
+    showCancelView();
+    history.replaceState({}, '', '/deposit.html');
+  }
+});
+
+/* ── Récupère le solde actuel ─────────────────────────── */
+async function fetchCurrentBalance() {
+  try {
+    const res  = await fetch(`${API_BASE}/accounts/balance`, {
+      headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+    });
+    const data = await res.json();
+
+    if (data.balance !== undefined) {
+      document.getElementById('currentBalance').textContent =
+        parseFloat(data.balance).toLocaleString('it-IT', { minimumFractionDigits: 2 });
+    }
+    if (data.iban) {
+      const iban = data.iban.replace(/\s/g,'');
+      const formatted = iban.match(/.{1,4}/g)?.join(' ') || iban;
+      document.getElementById('currentIban').textContent = formatted;
+    }
+  } catch (_) {
+    document.getElementById('currentBalance').textContent = '—';
+    document.getElementById('currentIban').textContent = '';
+  }
+}
+
+/* ── Sélection d'un montant rapide ───────────────────── */
+function selectAmt(amount, btn) {
+  // Désélectionne tous les boutons
+  document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('selected'));
+
+  // Sélectionne le bouton cliqué
+  if (btn) btn.classList.add('selected');
+
+  // Met à jour la section personnalisée
+  const customSection = document.getElementById('customSection');
+  customSection.classList.remove('active');
+  document.getElementById('depositAmountInput').value = '';
+
+  // Stocke le montant sélectionné (en euros)
+  selectedAmount = amount;
+  updateAmountPreview(amount);
+  enableDepositBtn(amount);
+}
+
+/* ── Input du montant personnalisé ───────────────────── */
+function onCustomAmountInput(val) {
+  // Désélectionne les boutons rapides
+  document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('selected'));
+
+  const amount = parseFloat(val) || 0;
+  selectedAmount = amount;
+
+  const customSection = document.getElementById('customSection');
+  customSection.classList.toggle('active', amount > 0);
+
+  updateAmountPreview(amount);
+  enableDepositBtn(amount);
+}
+
+/* ── Met à jour l'aperçu du montant ──────────────────── */
+function updateAmountPreview(amount) {
+  const preview    = document.getElementById('amountPreview');
+  const previewVal = document.getElementById('amountPreviewVal');
+
+  if (amount > 0) {
+    preview.style.display = 'flex';
+    previewVal.textContent = `€${parseFloat(amount).toLocaleString('it-IT', { minimumFractionDigits: 2 })}`;
+  } else {
+    preview.style.display = 'none';
+  }
+}
+
+/* ── Activer/désactiver le bouton de paiement ─────────── */
+function enableDepositBtn(amount) {
+  const btn = document.getElementById('depositPageBtn');
+  const txt = document.getElementById('depositPageBtnTxt');
+
+  if (amount >= 10 && amount <= 50000) {
+    btn.disabled = false;
+    txt.textContent = `💳 Paga €${parseFloat(amount).toLocaleString('it-IT', { minimumFractionDigits: 2 })} con Stripe`;
+  } else if (amount > 0 && amount < 10) {
+    btn.disabled = true;
+    txt.textContent = 'Importo minimo: €10';
+  } else if (amount > 50000) {
+    btn.disabled = true;
+    txt.textContent = 'Importo massimo: €50.000';
+  } else {
+    btn.disabled = true;
+    txt.textContent = 'Seleziona un importo';
+  }
+}
+
+/* ── Lance le paiement Stripe ─────────────────────────── */
+async function handleDepositPage() {
+  if (!selectedAmount || selectedAmount < 10) {
+    showAlert('Inserisci un importo minimo di €10.'); return;
+  }
+
+  const btn  = document.getElementById('depositPageBtn');
+  const txt  = document.getElementById('depositPageBtnTxt');
+  const spin = document.getElementById('depositPageSpin');
+  btn.disabled = true; txt.style.display = 'none'; spin.style.display = 'block';
+
+  try {
+    const res = await fetch(`${API_BASE}/deposits/create-checkout`, {
+      method:  'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`,
+      },
+      body: JSON.stringify({
+        // Stripe attend les centimes (montant * 100)
+        amount:     Math.round(selectedAmount * 100),
+        currency:   'eur',
+        successUrl: `${window.location.origin}/deposit.html?result=success&amount=${selectedAmount}`,
+        cancelUrl:  `${window.location.origin}/deposit.html?result=cancel`,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showAlert(data.message || 'Errore durante la creazione del pagamento.');
+      btn.disabled = false; txt.style.display = ''; spin.style.display = 'none';
+      return;
+    }
+
+    // Redirige vers la page de paiement Stripe
+    if (data.url) {
+      window.location.href = data.url;
+    }
+
+  } catch (_) {
+    showAlert('Servizio di pagamento non disponibile. Riprova tra qualche minuto.');
+    btn.disabled = false; txt.style.display = ''; spin.style.display = 'none';
+  }
+}
+
+/* ── Gère le retour après paiement réussi ─────────────── */
+async function handleStripeSuccess(params) {
+  const amount = parseFloat(params.get('amount')) || 0;
+
+  // Cache le formulaire
+  document.getElementById('depositFormView').style.display = 'none';
+
+  // Affiche l'écran de succès
+  document.getElementById('successView').classList.add('show');
+  document.getElementById('successAmount').textContent =
+    `€${amount.toLocaleString('it-IT', { minimumFractionDigits: 2 })}`;
+
+  // Recharge le solde et affiche le nouveau montant
+  try {
+    const res  = await fetch(`${API_BASE}/accounts/balance`, {
+      headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+    });
+    const data = await res.json();
+    if (data.balance !== undefined) {
+      document.getElementById('newBalance').textContent =
+        `€ ${parseFloat(data.balance).toLocaleString('it-IT', { minimumFractionDigits: 2 })}`;
+    }
+  } catch (_) {}
+
+  history.replaceState({}, '', '/deposit.html');
+}
+
+/* ── Affiche la vue d'annulation ─────────────────────── */
+function showCancelView() {
+  document.getElementById('depositFormView').style.display = 'none';
+  document.getElementById('cancelView').classList.add('show');
+}
+
+/* ── Revient au formulaire ────────────────────────────── */
+function showFormView() {
+  document.getElementById('depositFormView').style.display = 'block';
+  document.getElementById('cancelView').classList.remove('show');
+}
+
+/* ── Affiche une alerte ───────────────────────────────── */
+function showAlert(msg) {
+  const el = document.getElementById('depositPageAlert');
+  el.className = 'alert alert-error show';
+  el.innerHTML = `⚠ ${msg}`;
+}
+
+/* ── Toast de notification ────────────────────────────── */
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  const icons = { success:'✓', error:'⚠', info:'✦' };
+  t.innerHTML = `<span>${icons[type]||'✦'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity 0.4s'; }, 3500);
+  setTimeout(() => t.remove(), 4000);
+}
+</script>
+</body>
+</html>

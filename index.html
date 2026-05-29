@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AuraBanca — La Banca Digitale Italiana</title>
+  <meta name="description" content="AuraBanca è la banca digitale italiana di nuova generazione. Gestisci i tuoi soldi con eleganza, sicurezza e semplicità."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── Styles spécifiques à la landing page ── */
+
+    /* Décoration de fond — particules lumineuses */
+    .bg-glow {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow-1 {
+      top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: floatGlow 8s ease-in-out infinite;
+    }
+    .bg-glow-2 {
+      top: 30%; right: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(232,54,74,0.05) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: floatGlow 12s ease-in-out infinite reverse;
+    }
+    .bg-glow-3 {
+      bottom: 10%; left: 20%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(45,212,191,0.04) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: floatGlow 10s ease-in-out infinite 3s;
+    }
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%       { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* Ligne dorée décorative */
+    .gold-line {
+      display: inline-block;
+      width: 48px;
+      height: 2px;
+      background: var(--grad);
+      border-radius: 2px;
+      vertical-align: middle;
+      margin: 0 12px;
+    }
+
+    /* ── HERO SECTION ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grille de points en fond */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(201,168,76, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 30%, transparent 100%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Étiquette "nuova generazione" */
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(201,168,76, 0.08);
+      border: 1px solid rgba(201,168,76, 0.20);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* Titre principal de la hero */
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--text);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    /* Boutons hero */
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Indicateurs de confiance */
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border2);
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .trust-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .trust-label {
+      font-size: 0.73rem;
+      color: var(--text3);
+      margin-top: 3px;
+    }
+    .trust-sep { width: 1px; height: 32px; background: var(--border2); }
+
+    /* ── CARTE BANCAIRE ANIMÉE ── */
+    .hero-visual {
+      position: relative;
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Effet de brillance derrière la carte */
+    .card-glow {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(201,168,76, 0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: pulseCard 4s ease-in-out infinite;
+    }
+    @keyframes pulseCard {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50%       { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Carte bancaire principale */
+    .bank-card {
+      position: relative;
+      width: 340px;
+      height: 210px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1C1408 0%, #2E2010 40%, #1A1206 100%);
+      border: 1px solid rgba(201,168,76, 0.30);
+      box-shadow:
+        0 30px 80px rgba(0,0,0, 0.6),
+        inset 0 1px 0 rgba(201,168,76, 0.20),
+        0 0 0 0.5px rgba(201,168,76, 0.10);
+      padding: 24px 28px;
+      overflow: hidden;
+      transform: rotate(-3deg) translateY(-20px);
+      animation: floatCard 6s ease-in-out infinite;
+      z-index: 2;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: rotate(-3deg) translateY(-20px); }
+      50%       { transform: rotate(-3deg) translateY(-32px); }
+    }
+
+    /* Texture métallique de la carte */
+    .bank-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 2px,
+          rgba(201,168,76, 0.015) 2px,
+          rgba(201,168,76, 0.015) 4px
+        );
+    }
+
+    /* Reflet lumineux sur la carte */
+    .bank-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 90deg at 30% 30%,
+        transparent 0deg,
+        rgba(201,168,76, 0.04) 60deg,
+        transparent 120deg
+      );
+      animation: cardShine 8s linear infinite;
+    }
+    @keyframes cardShine {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .card-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-chip {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      width: 36px;
+      height: 28px;
+      background: linear-gradient(135deg, #B8860B 0%, #DAA520 50%, #B8860B 100%);
+      border-radius: 5px;
+      z-index: 1;
+    }
+    .card-chip::before {
+      content: '';
+      position: absolute;
+      inset: 5px 0;
+      border-top: 1px solid rgba(0,0,0, 0.2);
+      border-bottom: 1px solid rgba(0,0,0, 0.2);
+    }
+    .card-chip::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      background: rgba(0,0,0, 0.2);
+    }
+
+    .card-number {
+      position: absolute;
+      bottom: 60px;
+      left: 28px;
+      right: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.2em;
+      color: rgba(201,168,76, 0.85);
+      z-index: 1;
+    }
+
+    .card-bottom {
+      position: absolute;
+      bottom: 24px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 1;
+    }
+    .card-holder {
+      font-size: 0.75rem;
+      color: rgba(201,168,76, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .card-expires {
+      font-size: 0.72rem;
+      color: rgba(201,168,76, 0.5);
+    }
+
+    /* Carte secondaire en arrière-plan */
+    .bank-card-back {
+      position: absolute;
+      width: 300px;
+      height: 185px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #12080E 0%, #1E0C14 100%);
+      border: 1px solid rgba(232,54,74, 0.20);
+      transform: rotate(5deg) translateX(30px) translateY(20px);
+      z-index: 1;
+      box-shadow: 0 20px 60px rgba(0,0,0, 0.5);
+    }
+
+    /* Petits éléments flottants */
+    .float-badge {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.82rem;
+      z-index: 3;
+    }
+    .float-badge-1 {
+      top: 40px;
+      left: -20px;
+      animation: floatBadge1 5s ease-in-out infinite;
+    }
+    .float-badge-2 {
+      bottom: 60px;
+      right: -10px;
+      animation: floatBadge2 6s ease-in-out infinite;
+    }
+    @keyframes floatBadge1 {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes floatBadge2 {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+    .float-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* ── SECTION FEATURES ── */
+    .section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text2);
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    /* Grille des features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 56px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border2);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      transition: var(--t-med);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--grad);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(201,168,76, 0.18);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0, 0.3);
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      transition: var(--t-med);
+    }
+    .feature-card:hover .feature-icon {
+      background: rgba(201,168,76, 0.10);
+      border-color: rgba(201,168,76, 0.25);
+    }
+
+    .feature-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .feature-desc {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    /* ── SECTION HOW IT WORKS ── */
+    .steps-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 56px;
+      position: relative;
+    }
+
+    /* Ligne de connexion entre les étapes */
+    .steps-wrap::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: calc(12.5% + 16px);
+      right: calc(12.5% + 16px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--red), var(--gold-dark));
+      opacity: 0.3;
+    }
+
+    .step-item {
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+      transition: var(--t-med);
+    }
+    .step-num span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .step-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* ── SECTION TARIFFE (PRICING) ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 56px;
+    }
+
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border2);
+      border-radius: var(--r-xl);
+      padding: 36px 28px;
+      position: relative;
+      transition: var(--t-med);
+    }
+    .pricing-card.featured {
+      border-color: rgba(201,168,76, 0.30);
+      background: linear-gradient(135deg, rgba(201,168,76, 0.05), rgba(232,54,74, 0.03));
+      box-shadow: 0 0 0 1px rgba(201,168,76, 0.10), var(--shadow-gold);
+    }
+    .pricing-card:not(.featured):hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+    }
+
+    .pricing-featured-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .pricing-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .pricing-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-price sup {
+      font-size: 1.2rem;
+      vertical-align: super;
+      line-height: 0;
+    }
+    .pricing-period {
+      font-size: 0.78rem;
+      color: var(--text3);
+      margin-bottom: 24px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text2);
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255, 0.03);
+    }
+    .pricing-features li:last-child { border-bottom: none; }
+    .pricing-features li .check { color: var(--teal); font-size: 0.9rem; }
+    .pricing-features li .cross { color: var(--text3); font-size: 0.9rem; }
+
+    /* ── SEZIONE SICUREZZA ── */
+    .security-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .security-list {
+      list-style: none;
+      margin-top: 32px;
+    }
+    .security-list li {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border2);
+    }
+    .security-list li:last-child { border-bottom: none; }
+    .security-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(201,168,76, 0.08);
+      border: 1px solid rgba(201,168,76, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .security-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .security-text p {
+      font-size: 0.8rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    /* Visuel de sécurité - bouclier */
+    .security-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 400px;
+    }
+    .shield-outer {
+      width: 220px;
+      height: 260px;
+      background: var(--grad);
+      border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 80px rgba(201,168,76, 0.20);
+      animation: shieldPulse 4s ease-in-out infinite;
+    }
+    @keyframes shieldPulse {
+      0%, 100% { box-shadow: 0 0 80px rgba(201,168,76, 0.20); }
+      50%       { box-shadow: 0 0 120px rgba(201,168,76, 0.35); }
+    }
+    .shield-inner {
+      width: 180px;
+      height: 214px;
+      background: var(--card);
+      border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shield-icon { font-size: 3rem; }
+    .shield-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Badges autour du bouclier */
+    .shield-badge {
+      position: absolute;
+      background: var(--surf);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sb-1 { top: 40px; left: 0; animation: floatBadge1 5s ease-in-out infinite; }
+    .sb-2 { bottom: 60px; left: 10px; animation: floatBadge2 6s ease-in-out infinite; }
+    .sb-3 { top: 80px; right: 0; animation: floatBadge1 7s ease-in-out infinite 1s; }
+    .sb-4 { bottom: 40px; right: 10px; animation: floatBadge2 5s ease-in-out infinite 2s; }
+
+    /* ── CTA FINALE ── */
+    .cta-section {
+      padding: 100px 0;
+    }
+    .cta-box {
+      background: var(--card);
+      border: 1px solid rgba(201,168,76, 0.15);
+      border-radius: var(--r-xl);
+      padding: 72px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgba(201,168,76, 0.06), transparent),
+        radial-gradient(ellipse 40% 40% at 50% 100%, rgba(232,54,74, 0.04), transparent);
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .cta-sub {
+      font-size: 1rem;
+      color: var(--text2);
+      margin-bottom: 36px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      line-height: 1.7;
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border2);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand { }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-desc {
+      font-size: 0.83rem;
+      color: var(--text2);
+      line-height: 1.65;
+      max-width: 260px;
+      margin-bottom: 20px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 8px;
+    }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--surf);
+      border: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--t-fast);
+      color: var(--text2);
+      text-decoration: none;
+    }
+    .social-btn:hover {
+      border-color: var(--border);
+      color: var(--gold);
+      background: rgba(201,168,76, 0.06);
+    }
+    .footer-col-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--text2);
+      transition: var(--t-fast);
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: var(--text3);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-wrap { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .steps-wrap::before { display: none; }
+      .security-grid { grid-template-columns: 1fr; }
+      .security-visual { height: 280px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-cta { justify-content: center; }
+      .hero-trust { justify-content: center; }
+      .hero-visual { height: 320px; }
+      .bank-card { width: 280px; height: 172px; }
+      .card-number { font-size: 0.95rem; }
+      .float-badge-1 { left: 0; }
+      .float-badge-2 { right: 0; }
+      .features-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { margin-top: 16px; }
+      .cta-box { padding: 48px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Conteneur des toasts -->
+<div id="toast-container"></div>
+
+<!-- Décoration de fond -->
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+<div class="bg-glow bg-glow-3"></div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- BARRA DI NAVIGAZIONE                                   -->
+<!-- ══════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <div class="logo-mark">A</div>
+    Aura<span>Banca</span>
+  </a>
+
+  <ul class="navbar-nav">
+    <li><a href="#funzionalita" class="nav-scroll">Funzionalità</a></li>
+    <li><a href="#come-funziona" class="nav-scroll">Come Funziona</a></li>
+    <li><a href="#tariffe" class="nav-scroll">Tariffe</a></li>
+    <li><a href="#sicurezza" class="nav-scroll">Sicurezza</a></li>
+  </ul>
+
+  <div class="navbar-actions">
+    <a href="login.html" class="btn btn-outline btn-sm">Accedi</a>
+    <a href="register.html" class="btn btn-primary btn-sm">Apri Conto</a>
+  </div>
+
+  <!-- Hamburger menu per mobile -->
+  <button class="navbar-hamburger" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Menu mobile -->
+<div id="mobileMenu" style="display:none; position:fixed; top:68px; left:0; right:0; z-index:190; background:rgba(7,9,15,0.98); border-bottom:1px solid var(--border2); padding:20px 24px; backdrop-filter:blur(20px);">
+  <ul style="list-style:none; display:flex; flex-direction:column; gap:4px; margin-bottom:16px;">
+    <li><a href="#funzionalita" class="nav-scroll" style="display:block; padding:12px 8px; color:var(--text2); font-size:0.9rem;">Funzionalità</a></li>
+    <li><a href="#come-funziona" class="nav-scroll" style="display:block; padding:12px 8px; color:var(--text2); font-size:0.9rem;">Come Funziona</a></li>
+    <li><a href="#tariffe" class="nav-scroll" style="display:block; padding:12px 8px; color:var(--text2); font-size:0.9rem;">Tariffe</a></li>
+    <li><a href="#sicurezza" class="nav-scroll" style="display:block; padding:12px 8px; color:var(--text2); font-size:0.9rem;">Sicurezza</a></li>
+  </ul>
+  <div style="display:flex; flex-direction:column; gap:10px;">
+    <a href="login.html" class="btn btn-ghost btn-full">Accedi</a>
+    <a href="register.html" class="btn btn-primary btn-full">Apri Conto Gratis</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SEZIONE HERO                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Contenuto testuale -->
+      <div class="hero-content">
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          Nuova Generazione Bancaria
+        </div>
+
+        <h1 class="hero-title">
+          Il tuo denaro,<br/>
+          <em>gestito con eleganza</em>
+        </h1>
+
+        <p class="hero-sub">
+          AuraBanca unisce la tradizione finanziaria italiana con la tecnologia più avanzata.
+          Bonifici istantanei, carte virtuali e molto altro — tutto nel palmo della tua mano.
+        </p>
+
+        <div class="hero-cta">
+          <a href="register.html" class="btn btn-primary btn-lg">
+            <span>✦</span> Apri il tuo conto — Gratis
+          </a>
+          <a href="#come-funziona" class="btn btn-ghost btn-lg nav-scroll">
+            Scopri di più →
+          </a>
+        </div>
+
+        <!-- Indicatori di fiducia -->
+        <div class="hero-trust">
+          <div class="trust-item">
+            <div class="trust-value">50K+</div>
+            <div class="trust-label">Clienti attivi</div>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <div class="trust-value">€2M+</div>
+            <div class="trust-label">Transazioni al mese</div>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <div class="trust-value">100%</div>
+            <div class="trust-label">Sicuro e regolamentato</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elemento visivo — Carta bancaria -->
+      <div class="hero-visual">
+        <div class="card-glow"></div>
+
+        <!-- Carta secondaria in background -->
+        <div class="bank-card-back"></div>
+
+        <!-- Carta principale -->
+        <div class="bank-card">
+          <div class="card-logo">AuraBanca</div>
+          <div class="card-chip"></div>
+          <div class="card-number">•••• •••• •••• 4821</div>
+          <div class="card-bottom">
+            <div>
+              <div class="card-holder">Marco Rossi</div>
+              <div class="card-expires">Scade 09/28</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge flottanti -->
+        <div class="float-badge float-badge-1">
+          <div class="float-icon" style="background:rgba(45,212,191,0.1); color:var(--teal);">✓</div>
+          <div>
+            <div style="font-weight:700; color:var(--teal); font-size:0.78rem;">+€1.200,00</div>
+            <div style="color:var(--text3); font-size:0.7rem;">Bonifico ricevuto</div>
+          </div>
+        </div>
+
+        <div class="float-badge float-badge-2">
+          <div class="float-icon" style="background:rgba(201,168,76,0.1); font-size:0.85rem;">🔒</div>
+          <div>
+            <div style="font-weight:600; color:var(--text); font-size:0.78rem;">Pagamento sicuro</div>
+            <div style="color:var(--text3); font-size:0.7rem;">2FA attivo</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SEZIONE FUNZIONALITÀ                                   -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" id="funzionalita">
+  <div class="container">
+    <div>
+      <span class="section-tag">✦ Le nostre funzionalità</span>
+      <h2 class="section-title">Tutto ciò di cui hai bisogno,<br/>in un unico posto</h2>
+      <p class="section-sub">
+        Dalla gestione quotidiana ai trasferimenti internazionali, AuraBanca ti offre gli strumenti bancari più avanzati del mercato italiano.
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-name">Bonifici Istantanei</div>
+        <p class="feature-desc">
+          Invia denaro in tutta Italia e in Europa in pochi secondi. Nessuna attesa, nessun costo nascosto. Disponibile 24/7, 365 giorni l'anno.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <div class="feature-name">Carte Virtuali</div>
+        <p class="feature-desc">
+          Genera carte virtuali usa e getta per i tuoi acquisti online. Proteggi il tuo conto principale con un livello extra di sicurezza.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-name">Analisi Spese</div>
+        <p class="feature-desc">
+          Visualizza le tue spese in categorie intelligenti. Controlla i tuoi movimenti con grafici dettagliati e report mensili scaricabili in PDF.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-name">Trasferimenti Programmati</div>
+        <p class="feature-desc">
+          Programma i tuoi bonifici ricorrenti con un click. Pagamenti automatici, canoni di affitto e stipendi — tutto gestito in anticipo.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏦</div>
+        <div class="feature-name">Prestiti Digitali</div>
+        <p class="feature-desc">
+          Richiedi un prestito personale direttamente dall'app. Risposta in 24 ore, tassi competitivi e rimborso flessibile senza burocrazia.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-name">Autenticazione 2FA</div>
+        <p class="feature-desc">
+          Il tuo conto è protetto dall'autenticazione a due fattori con app TOTP. Ogni operazione sensibile richiede una doppia verifica.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SEZIONE COME FUNZIONA                                  -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" id="come-funziona" style="background: linear-gradient(180deg, transparent, rgba(201,168,76,0.02), transparent);">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin:0 auto;">
+      <span class="section-tag">✦ Il processo</span>
+      <h2 class="section-title">Inizia in 4 semplici passi</h2>
+      <p class="section-sub" style="margin:0 auto;">
+        Aprire un conto AuraBanca è veloce, semplice e completamente gratuito. Nessuna filiale, nessuna attesa.
+      </p>
+    </div>
+
+    <div class="steps-wrap">
+
+      <div class="step-item">
+        <div class="step-num"><span>01</span></div>
+        <div class="step-name">Registrati</div>
+        <p class="step-desc">Compila il modulo online con i tuoi dati personali. Bastano 3 minuti per completare la registrazione.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num"><span>02</span></div>
+        <div class="step-name">Verifica l'email</div>
+        <p class="step-desc">Conferma la tua identità tramite email. Il tuo conto viene attivato immediatamente dopo la verifica.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num"><span>03</span></div>
+        <div class="step-name">Deposita i fondi</div>
+        <p class="step-desc">Ricarica il tuo conto con carta di credito tramite il nostro sistema sicuro powered by Stripe.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num"><span>04</span></div>
+        <div class="step-name">Usa AuraBanca</div>
+        <p class="step-desc">Il tuo conto è operativo. Effettua bonifici, richiedi prestiti e gestisci le tue finanze in totale libertà.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SEZIONE TARIFFE                                        -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" id="tariffe">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin:0 auto;">
+      <span class="section-tag">✦ Tariffe trasparenti</span>
+      <h2 class="section-title">Nessuna sorpresa in bolletta</h2>
+      <p class="section-sub" style="margin:0 auto;">
+        Prezzi chiari e onesti. Scegli il piano più adatto alle tue esigenze, sempre senza vincoli.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- Piano Essenziale -->
+      <div class="pricing-card">
+        <div class="pricing-name">Essenziale</div>
+        <div class="pricing-price"><sup>€</sup>0</div>
+        <div class="pricing-period">per mese, per sempre</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Conto corrente digitale</li>
+          <li><span class="check">✓</span> IBAN italiano dedicato</li>
+          <li><span class="check">✓</span> Carta virtuale inclusa</li>
+          <li><span class="check">✓</span> 3 bonifici gratuiti/mese</li>
+          <li><span class="check">✓</span> App mobile completa</li>
+          <li><span class="cross" style="color:var(--text3);">—</span> <span style="color:var(--text3);">Bonifici illimitati</span></li>
+          <li><span class="cross" style="color:var(--text3);">—</span> <span style="color:var(--text3);">Prestiti dedicati</span></li>
+        </ul>
+        <a href="register.html" class="btn btn-outline btn-full">Inizia Gratis</a>
+      </div>
+
+      <!-- Piano Premium (evidenziato) -->
+      <div class="pricing-card featured">
+        <div class="pricing-featured-badge">✦ Più Popolare</div>
+        <div class="pricing-name">Premium</div>
+        <div class="pricing-price text-grad-gold"><sup>€</sup>9<span style="font-size:1.2rem;">,90</span></div>
+        <div class="pricing-period">per mese</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Tutto del piano Essenziale</li>
+          <li><span class="check">✓</span> Bonifici illimitati</li>
+          <li><span class="check">✓</span> Trasferimenti programmati</li>
+          <li><span class="check">✓</span> Estratti conto PDF</li>
+          <li><span class="check">✓</span> Autenticazione 2FA</li>
+          <li><span class="check">✓</span> Accesso ai prestiti</li>
+          <li><span class="check">✓</span> Supporto prioritario 24/7</li>
+        </ul>
+        <a href="register.html" class="btn btn-primary btn-full">Attiva Premium</a>
+      </div>
+
+      <!-- Piano Business -->
+      <div class="pricing-card">
+        <div class="pricing-name">Business</div>
+        <div class="pricing-price"><sup>€</sup>29<span style="font-size:1.2rem;">,90</span></div>
+        <div class="pricing-period">per mese</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Tutto del piano Premium</li>
+          <li><span class="check">✓</span> Multi-utente (5 accessi)</li>
+          <li><span class="check">✓</span> Report finanziari avanzati</li>
+          <li><span class="check">✓</span> API banking integrata</li>
+          <li><span class="check">✓</span> Gestione fatturazione</li>
+          <li><span class="check">✓</span> Account manager dedicato</li>
+          <li><span class="check">✓</span> SLA garantito 99,9%</li>
+        </ul>
+        <a href="register.html" class="btn btn-outline btn-full">Parla con noi</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SEZIONE SICUREZZA                                      -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="section" id="sicurezza" style="background: linear-gradient(180deg, transparent, rgba(232,54,74,0.015), transparent);">
+  <div class="container">
+    <div class="security-grid">
+
+      <!-- Contenuto testo sicurezza -->
+      <div>
+        <span class="section-tag">✦ Massima protezione</span>
+        <h2 class="section-title">La tua sicurezza è<br/><em style="font-style:italic; color:var(--gold);">la nostra priorità</em></h2>
+        <p class="section-sub">
+          Ogni euro affidato ad AuraBanca è protetto dai sistemi di sicurezza più avanzati disponibili oggi sul mercato.
+        </p>
+
+        <ul class="security-list">
+          <li>
+            <div class="security-icon">🔐</div>
+            <div class="security-text">
+              <strong>Crittografia end-to-end</strong>
+              <p>Tutti i dati sono cifrati con AES-256. Le tue informazioni non vengono mai trasmesse in chiaro.</p>
+            </div>
+          </li>
+          <li>
+            <div class="security-icon">📱</div>
+            <div class="security-text">
+              <strong>Autenticazione a due fattori (2FA)</strong>
+              <p>Proteggi il tuo accesso con un codice TOTP generato dalla tua app di autenticazione.</p>
+            </div>
+          </li>
+          <li>
+            <div class="security-icon">🏦</div>
+            <div class="security-text">
+              <strong>Depositi garantiti</strong>
+              <p>I tuoi fondi sono protetti e assicurati secondo le normative dell'Unione Europea fino a €100.000.</p>
+            </div>
+          </li>
+          <li>
+            <div class="security-icon">👁️</div>
+            <div class="security-text">
+              <strong>Monitoraggio antifrode 24/7</strong>
+              <p>Il nostro sistema di intelligenza artificiale monitora ogni transazione in tempo reale per rilevare anomalie.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visuale del bouclier -->
+      <div class="security-visual">
+        <div class="shield-outer">
+          <div class="shield-inner">
+            <div class="shield-icon">🛡️</div>
+            <div class="shield-text">Sicuro</div>
+          </div>
+        </div>
+        <div class="shield-badge sb-1"><span>🔒</span> SSL 256-bit</div>
+        <div class="shield-badge sb-2"><span>✓</span> PCI DSS</div>
+        <div class="shield-badge sb-3"><span>🇪🇺</span> GDPR</div>
+        <div class="shield-badge sb-4"><span>⚡</span> 2FA TOTP</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SEZIONE CTA FINALE                                     -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2 class="cta-title">
+        Pronto a vivere<br/>
+        <span class="text-grad">una nuova esperienza bancaria?</span>
+      </h2>
+      <p class="cta-sub">
+        Unisciti a oltre 50.000 italiani che hanno già scelto AuraBanca.
+        Apertura del conto gratuita, in soli 3 minuti.
+      </p>
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-primary btn-lg">
+          <span>✦</span> Apri il tuo conto ora
+        </a>
+        <a href="login.html" class="btn btn-ghost btn-lg">
+          Ho già un conto →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- FOOTER                                                 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">Aura<span>Banca</span></div>
+        <p class="footer-desc">
+          AuraBanca è l'istituto di pagamento digitale italiano di nuova generazione.
+          Autorizzato e vigilato dalla Banca d'Italia.
+        </p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" title="Instagram">📷</a>
+          <a class="social-btn" href="#" title="LinkedIn">💼</a>
+          <a class="social-btn" href="#" title="Twitter/X">✕</a>
+          <a class="social-btn" href="#" title="Facebook">📘</a>
+        </div>
+      </div>
+
+      <!-- Prodotti -->
+      <div>
+        <div class="footer-col-title">Prodotti</div>
+        <ul class="footer-links">
+          <li><a href="#">Conto Corrente</a></li>
+          <li><a href="#">Carte Virtuali</a></li>
+          <li><a href="#">Bonifici</a></li>
+          <li><a href="#">Prestiti</a></li>
+          <li><a href="#">Risparmio</a></li>
+        </ul>
+      </div>
+
+      <!-- Azienda -->
+      <div>
+        <div class="footer-col-title">Azienda</div>
+        <ul class="footer-links">
+          <li><a href="#">Chi Siamo</a></li>
+          <li><a href="#">Carriere</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Stampa</a></li>
+          <li><a href="#">Contatti</a></li>
+        </ul>
+      </div>
+
+      <!-- Supporto -->
+      <div>
+        <div class="footer-col-title">Supporto</div>
+        <ul class="footer-links">
+          <li><a href="#">Centro Assistenza</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Termini di Servizio</a></li>
+          <li><a href="#">Sicurezza</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 AuraBanca S.p.A. — Istituto di pagamento autorizzato — P.IVA 12345678901</p>
+      <p>Autorizzato dalla Banca d'Italia · Aderente al Fondo di Garanzia dei Depositi</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Comportamento della navbar allo scroll ──────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  // Aggiunge la classe 'scrolled' dopo 60px di scroll
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Menu hamburger mobile ───────────────────────────────
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+
+menuToggle.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.style.display = menuOpen ? 'block' : 'none';
+  // Animation des barres du hamburger
+  const spans = menuToggle.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+});
+
+// ── Scroll fluide vers les ancres ──────────────────────
+document.querySelectorAll('.nav-scroll').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        // Ferme le menu mobile si ouvert
+        mobileMenu.style.display = 'none';
+        menuOpen = false;
+        const spans = menuToggle.querySelectorAll('span');
+        spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+
+        // Scroll fluide
+        const offset = target.offsetTop - 80;
+        window.scrollTo({ top: offset, behavior: 'smooth' });
+      }
+    }
+  });
+});
+
+// ── Animation d'entrée des éléments au scroll ──────────
+// Observe les éléments avec la classe .feature-card, .step-item, etc.
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+// Applique l'animation aux cartes features et étapes
+document.querySelectorAll('.feature-card, .step-item, .pricing-card, .security-list li').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = `opacity 0.5s ease ${i * 0.08}s, transform 0.5s ease ${i * 0.08}s`;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

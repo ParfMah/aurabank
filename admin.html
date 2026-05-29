@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pannello Admin — AuraBanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- SIDEBAR ADMIN                                            -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="admin-sidebar-logo">
+      <div class="logo-mark-admin">A</div>
+      <div>
+        <div class="admin-brand">AuraBanca</div>
+        <div class="admin-role-tag">Pannello Admin</div>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <div class="anav-group-label">Dashboard</div>
+      <ul class="anav-list">
+        <li>
+          <a href="#" class="anav-item active" data-section="overview">
+            <span class="anav-icon">◈</span> Panoramica
+          </a>
+        </li>
+      </ul>
+
+      <div class="anav-group-label">Gestione</div>
+      <ul class="anav-list">
+        <li>
+          <a href="#" class="anav-item" data-section="users">
+            <span class="anav-icon">👥</span> Utenti
+            <span class="anav-badge" id="pendingUsersCount" style="display:none;">0</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="anav-item" data-section="transactions">
+            <span class="anav-icon">↔</span> Transazioni
+          </a>
+        </li>
+        <li>
+          <a href="#" class="anav-item" data-section="loans">
+            <span class="anav-icon">🏦</span> Prestiti
+            <span class="anav-badge anav-badge-gold" id="pendingLoansCount" style="display:none;">0</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="anav-item" data-section="deposits">
+            <span class="anav-icon">💳</span> Depositi
+          </a>
+        </li>
+      </ul>
+
+      <div class="anav-group-label">Sistema</div>
+      <ul class="anav-list">
+        <li>
+          <a href="#" class="anav-item" data-section="settings">
+            <span class="anav-icon">⚙</span> Impostazioni
+          </a>
+        </li>
+        <li>
+          <a href="#" class="anav-item" data-section="logs">
+            <span class="anav-icon">📋</span> Log Sistema
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <a href="dashboard.html" class="anav-item" style="display:flex; margin-bottom:4px;">
+        <span class="anav-icon">←</span> Dashboard Utente
+      </a>
+      <button class="admin-logout-btn" onclick="handleAdminLogout()">
+        <span>⏻</span> Disconnetti
+      </button>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- AREA CONTENUTO ADMIN                                     -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <main class="admin-main">
+
+    <!-- Header Admin -->
+    <header class="admin-header">
+      <button class="mobile-menu-btn" id="adminMobileToggle">☰</button>
+      <div class="admin-header-left">
+        <h1 class="admin-page-title" id="adminPageTitle">Panoramica</h1>
+        <div class="admin-breadcrumb">
+          <span>Admin</span>
+          <span class="bc-sep">›</span>
+          <span id="adminBreadcrumb">Dashboard</span>
+        </div>
+      </div>
+      <div class="admin-header-right">
+        <div class="admin-time" id="adminClock"></div>
+        <div class="admin-avatar">AD</div>
+      </div>
+    </header>
+
+    <div id="toast-container"></div>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: PANORAMICA ADMIN                             -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="admin-section active" id="asection-overview">
+
+      <!-- KPI principali -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:rgba(201,168,76,0.10); color:var(--gold);">👥</div>
+          <div class="kpi-data">
+            <div class="kpi-value" id="kpiTotalUsers">—</div>
+            <div class="kpi-label">Utenti totali</div>
+            <div class="kpi-delta positive" id="kpiNewUsers"></div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:rgba(45,212,191,0.10); color:var(--teal);">€</div>
+          <div class="kpi-data">
+            <div class="kpi-value" id="kpiTotalVolume">—</div>
+            <div class="kpi-label">Volume transato</div>
+            <div class="kpi-delta positive" id="kpiVolumeGrowth"></div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:rgba(75,142,255,0.10); color:var(--blue);">🏦</div>
+          <div class="kpi-data">
+            <div class="kpi-value" id="kpiActiveLoans">—</div>
+            <div class="kpi-label">Prestiti attivi</div>
+            <div class="kpi-delta" id="kpiPendingLoans"></div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:rgba(232,54,74,0.10); color:var(--red-light);">↔</div>
+          <div class="kpi-data">
+            <div class="kpi-value" id="kpiTxToday">—</div>
+            <div class="kpi-label">Transazioni oggi</div>
+            <div class="kpi-delta" id="kpiTxGrowth"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Griglia overview: utenti recenti + transazioni recenti -->
+      <div class="admin-overview-grid">
+
+        <!-- Ultimi utenti registrati -->
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <div class="admin-panel-title">Ultimi Utenti Registrati</div>
+            <button class="panel-action" onclick="switchSection('users')">Vedi tutti →</button>
+          </div>
+          <div id="recentUsersList">
+            <div class="loading-zone"><div class="spinner"></div> Caricamento…</div>
+          </div>
+        </div>
+
+        <!-- Ultime transazioni -->
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <div class="admin-panel-title">Transazioni Recenti</div>
+            <button class="panel-action" onclick="switchSection('transactions')">Vedi tutte →</button>
+          </div>
+          <div id="recentTxAdminList">
+            <div class="loading-zone"><div class="spinner"></div> Caricamento…</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Prestiti in attesa di approvazione -->
+      <div class="admin-panel" style="margin-top:16px;">
+        <div class="admin-panel-header">
+          <div class="admin-panel-title">⏳ Prestiti in Attesa di Approvazione</div>
+          <button class="panel-action" onclick="switchSection('loans')">Vedi tutti →</button>
+        </div>
+        <div id="pendingLoansList">
+          <div class="loading-zone"><div class="spinner"></div> Caricamento…</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: GESTIONE UTENTI                              -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="admin-section" id="asection-users">
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <div class="admin-panel-title">Gestione Utenti</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <select class="search-input" id="userStatusFilter" style="max-width:150px; padding:8px 12px;" onchange="loadAdminUsers()">
+              <option value="">Tutti gli stati</option>
+              <option value="active">Attivi</option>
+              <option value="suspended">Sospesi</option>
+              <option value="pending">In attesa</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="openCreateUserModal()">+ Nuovo Utente</button>
+          </div>
+        </div>
+
+        <!-- Barra di ricerca utenti -->
+        <div class="search-bar" style="margin-bottom:16px;">
+          <input
+            type="text"
+            class="search-input"
+            id="userSearchInput"
+            placeholder="Cerca per nome, email, IBAN…"
+            oninput="debounceUserSearch()"
+          />
+        </div>
+
+        <!-- Tabella utenti -->
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Utente</th>
+                <th>Email</th>
+                <th>Saldo</th>
+                <th>Stato</th>
+                <th>Registrato il</th>
+                <th style="text-align:center;">Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="6" style="text-align:center; padding:32px;">
+                <div class="loading-zone" style="justify-content:center;"><div class="spinner"></div></div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="usersPagination"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: TRANSAZIONI ADMIN                            -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="admin-section" id="asection-transactions">
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <div class="admin-panel-title">Tutte le Transazioni</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <select class="search-input" id="txAdminFilter" style="max-width:150px; padding:8px 12px;" onchange="loadAdminTx()">
+              <option value="">Tutti i tipi</option>
+              <option value="credit">Entrate</option>
+              <option value="debit">Uscite</option>
+              <option value="transfer">Bonifici</option>
+              <option value="deposit">Depositi</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="exportAdminCSV()">⬇ Esporta CSV</button>
+          </div>
+        </div>
+
+        <div class="search-bar" style="margin-bottom:16px;">
+          <input
+            type="text"
+            class="search-input"
+            id="txAdminSearch"
+            placeholder="Cerca per utente, importo, descrizione…"
+            oninput="debounceAdminTxSearch()"
+          />
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Utente</th>
+                <th>Descrizione</th>
+                <th>Tipo</th>
+                <th style="text-align:right;">Importo</th>
+                <th style="text-align:right;">Saldo dopo</th>
+              </tr>
+            </thead>
+            <tbody id="txAdminTableBody">
+              <tr><td colspan="6" style="text-align:center; padding:32px;">
+                <div class="loading-zone" style="justify-content:center;"><div class="spinner"></div></div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="txAdminPagination"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: PRESTITI ADMIN                               -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="admin-section" id="asection-loans">
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <div class="admin-panel-title">Gestione Prestiti</div>
+          <select class="search-input" id="loanAdminFilter" style="max-width:160px; padding:8px 12px;" onchange="loadAdminLoans()">
+            <option value="">Tutti gli stati</option>
+            <option value="pending">In attesa</option>
+            <option value="approved">Approvati</option>
+            <option value="active">Attivi</option>
+            <option value="rejected">Rifiutati</option>
+            <option value="paid">Rimborsati</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Utente</th>
+                <th>Importo</th>
+                <th>Durata</th>
+                <th>Motivazione</th>
+                <th>Stato</th>
+                <th>Richiesto il</th>
+                <th style="text-align:center;">Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="loansAdminTableBody">
+              <tr><td colspan="7" style="text-align:center; padding:32px;">
+                <div class="loading-zone" style="justify-content:center;"><div class="spinner"></div></div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="loansAdminPagination"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: DEPOSITI ADMIN                               -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="admin-section" id="asection-deposits">
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <div class="admin-panel-title">Storico Depositi Stripe</div>
+          <button class="btn btn-ghost btn-sm" onclick="loadAdminDeposits()">↻ Aggiorna</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Utente</th>
+                <th style="text-align:right;">Importo</th>
+                <th>Valuta</th>
+                <th>Stato Stripe</th>
+                <th>ID Sessione</th>
+              </tr>
+            </thead>
+            <tbody id="depositsAdminTableBody">
+              <tr><td colspan="6" style="text-align:center; padding:32px;">
+                <div class="loading-zone" style="justify-content:center;"><div class="spinner"></div></div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="depositsAdminPagination"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: IMPOSTAZIONI                                 -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="admin-section" id="asection-settings">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+
+        <!-- Impostazioni generali -->
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <div class="admin-panel-title">Impostazioni Generali</div>
+          </div>
+          <div class="alert" id="settingsAlert"></div>
+          <div class="form-group">
+            <label class="form-label">Nome della Banca</label>
+            <input type="text" class="form-input" id="setBankName" value="AuraBanca"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email di supporto</label>
+            <input type="email" class="form-input" id="setSupportEmail" placeholder="supporto@aurabanca.it"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tasso di interesse prestiti (TAN %)</label>
+            <input type="number" class="form-input" id="setLoanRate" value="6.5" min="0" max="30" step="0.1"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Limite giornaliero bonifici (€)</label>
+            <input type="number" class="form-input" id="setTransferLimit" value="50000" min="0"/>
+          </div>
+          <button class="btn btn-primary" onclick="saveGeneralSettings()">
+            <span id="settingsTxt">Salva impostazioni</span>
+            <div class="spinner" id="settingsSpin" style="display:none;"></div>
+          </button>
+        </div>
+
+        <!-- Manutenzione sistema -->
+        <div>
+          <div class="admin-panel" style="margin-bottom:16px;">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">Manutenzione</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="setting-toggle-row">
+                <div>
+                  <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Nuove registrazioni</div>
+                  <div style="font-size:0.75rem; color:var(--text2);">Permetti la creazione di nuovi conti</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleRegistrations" checked/>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-toggle-row">
+                <div>
+                  <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Modo manutenzione</div>
+                  <div style="font-size:0.75rem; color:var(--text2);">Blocca l'accesso a tutti gli utenti</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleMaintenance"/>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-toggle-row">
+                <div>
+                  <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Notifiche email</div>
+                  <div style="font-size:0.75rem; color:var(--text2);">Invia email automatiche agli utenti</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleEmails" checked/>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistiche di sistema -->
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">Stato del Sistema</div>
+            </div>
+            <div id="systemStatus">
+              <div class="loading-zone"><div class="spinner"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: LOG SISTEMA                                  -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="admin-section" id="asection-logs">
+      <div class="admin-panel">
+        <div class="admin-panel-header">
+          <div class="admin-panel-title">Log di Sistema</div>
+          <div style="display:flex; gap:10px;">
+            <select class="search-input" id="logLevelFilter" style="max-width:140px; padding:8px 12px;" onchange="loadLogs()">
+              <option value="">Tutti i livelli</option>
+              <option value="info">Info</option>
+              <option value="warn">Warning</option>
+              <option value="error">Errore</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="loadLogs()">↻ Aggiorna</button>
+          </div>
+        </div>
+        <div id="logsList">
+          <div class="loading-zone"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODALE: DETTAGLIO UTENTE                                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="userDetailModal">
+  <div class="modal-box" style="max-width:600px;">
+    <button class="modal-close" onclick="closeAdminModal('userDetailModal')">✕</button>
+    <div class="modal-title" id="userDetailTitle">Dettagli Utente</div>
+    <div class="modal-subtitle">Visualizza e gestisci il conto dell'utente</div>
+
+    <!-- Tabs del dettaglio utente -->
+    <div class="modal-tabs" style="margin-bottom:20px;">
+      <button class="mtab active" onclick="switchModalTab('tabInfo')"   id="tab-info">Informazioni</button>
+      <button class="mtab"        onclick="switchModalTab('tabBalance')" id="tab-balance">Saldo</button>
+      <button class="mtab"        onclick="switchModalTab('tabActions')" id="tab-actions">Azioni</button>
+    </div>
+
+    <!-- Tab: Info utente -->
+    <div class="modal-tab-content active" id="tabInfo">
+      <div id="userDetailContent">
+        <div class="loading-zone"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Tab: Gestione saldo -->
+    <div class="modal-tab-content" id="tabBalance">
+      <div class="alert" id="balanceAdjustAlert"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+        <div class="admin-balance-stat">
+          <div class="abs-label">Saldo attuale</div>
+          <div class="abs-val" id="modalCurrentBalance">€ —</div>
+        </div>
+        <div class="admin-balance-stat">
+          <div class="abs-label">Totale transazioni</div>
+          <div class="abs-val" id="modalTxCount">—</div>
+        </div>
+      </div>
+
+      <div style="background:var(--surf); border:1px solid var(--border2); border-radius:var(--r-md); padding:16px;">
+        <div style="font-size:0.82rem; font-weight:600; color:var(--text2); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.05em;">
+          Aggiusta saldo manualmente
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Tipo operazione</label>
+          <select class="form-select" id="balanceAdjustType">
+            <option value="credit">Accredita (aggiungi saldo)</option>
+            <option value="debit">Addebita (riduci saldo)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Importo (€)</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">€</span>
+            <input type="number" class="form-input" id="balanceAdjustAmount" placeholder="0,00" min="0.01" step="0.01"/>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Causale</label>
+          <input type="text" class="form-input" id="balanceAdjustDesc" placeholder="Motivo dell'aggiustamento"/>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="adjustBalance()" id="balanceAdjustBtn">
+          <span id="balanceAdjustTxt">Applica aggiustamento</span>
+          <div class="spinner" id="balanceAdjustSpin" style="display:none;"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab: Azioni account -->
+    <div class="modal-tab-content" id="tabActions">
+      <div class="alert" id="userActionAlert"></div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+
+        <!-- Verifica email manuale -->
+        <div class="action-row">
+          <div>
+            <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Verifica Email</div>
+            <div style="font-size:0.75rem; color:var(--text2);">Verifica manualmente l'email dell'utente</div>
+          </div>
+          <button class="btn btn-success btn-sm" onclick="adminVerifyEmail()">✓ Verifica</button>
+        </div>
+
+        <!-- Sospendi/Riattiva account -->
+        <div class="action-row">
+          <div>
+            <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Sospendi Account</div>
+            <div style="font-size:0.75rem; color:var(--text2);">Blocca temporaneamente l'accesso dell'utente</div>
+          </div>
+          <button class="btn btn-danger btn-sm" id="suspendBtn" onclick="toggleSuspendUser()">⊘ Sospendi</button>
+        </div>
+
+        <!-- Reset password -->
+        <div class="action-row">
+          <div>
+            <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Reset Password</div>
+            <div style="font-size:0.75rem; color:var(--text2);">Invia un link di reset password all'utente</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="adminResetUserPwd()">✉ Invia link</button>
+        </div>
+
+        <!-- Disattiva 2FA -->
+        <div class="action-row">
+          <div>
+            <div style="font-size:0.88rem; font-weight:600; color:var(--text);">Disattiva 2FA</div>
+            <div style="font-size:0.75rem; color:var(--text2);">Rimuovi l'autenticazione a due fattori</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="adminDisable2FA()">🔓 Disattiva</button>
+        </div>
+
+        <!-- Elimina account — azione pericolosa -->
+        <div class="action-row" style="border-top:1px solid var(--border2); padding-top:16px; margin-top:4px;">
+          <div>
+            <div style="font-size:0.88rem; font-weight:600; color:var(--red-light);">Elimina Account</div>
+            <div style="font-size:0.75rem; color:var(--text2);">Azione irreversibile. Elimina tutti i dati dell'utente.</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="adminDeleteUser()">🗑 Elimina</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODALE: CREA NUOVO UTENTE                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="createUserModal">
+  <div class="modal-box" style="max-width:480px;">
+    <button class="modal-close" onclick="closeAdminModal('createUserModal')">✕</button>
+    <div class="modal-title">Crea Nuovo Utente</div>
+    <div class="modal-subtitle">Crea un account manualmente per un utente.</div>
+    <div class="alert" id="createUserAlert"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div class="form-group">
+        <label class="form-label">Nome</label>
+        <input type="text" class="form-input" id="cuFirstName" placeholder="Marco"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cognome</label>
+        <input type="text" class="form-input" id="cuLastName" placeholder="Rossi"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" id="cuEmail" placeholder="marco.rossi@email.it"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Telefono</label>
+      <input type="tel" class="form-input" id="cuPhone" placeholder="+39 333 456 7890"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password temporanea</label>
+      <input type="password" class="form-input" id="cuPassword" placeholder="Minimo 8 caratteri"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ruolo</label>
+      <select class="form-select" id="cuRole">
+        <option value="user">Utente normale</option>
+        <option value="admin">Amministratore</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Saldo iniziale (€)</label>
+      <div class="input-icon-wrap">
+        <span class="input-icon">€</span>
+        <input type="number" class="form-input" id="cuInitialBalance" placeholder="0,00" min="0" step="0.01"/>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="createNewUser()" id="createUserBtn">
+      <span id="createUserTxt">✦ Crea Utente</span>
+      <div class="spinner" id="createUserSpin" style="display:none;"></div>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODALE: GESTIONE PRESTITO                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="loanActionModal">
+  <div class="modal-box" style="max-width:460px;">
+    <button class="modal-close" onclick="closeAdminModal('loanActionModal')">✕</button>
+    <div class="modal-title">Gestione Richiesta Prestito</div>
+    <div class="modal-subtitle">Esamina i dettagli e approva o rifiuta la richiesta.</div>
+    <div class="alert" id="loanActionAlert"></div>
+    <div id="loanActionDetail">
+      <div class="loading-zone"><div class="spinner"></div></div>
+    </div>
+    <div style="display:flex; gap:12px; margin-top:20px;" id="loanActionBtns">
+      <button class="btn btn-danger" style="flex:1;" onclick="handleLoanDecision('reject')" id="rejectLoanBtn">
+        <span id="rejectLoanTxt">✕ Rifiuta</span>
+        <div class="spinner" id="rejectLoanSpin" style="display:none;"></div>
+      </button>
+      <button class="btn btn-success" style="flex:1;" onclick="handleLoanDecision('approve')" id="approveLoanBtn">
+        <span id="approveLoanTxt">✓ Approva</span>
+        <div class="spinner" id="approveLoanSpin" style="display:none;"></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

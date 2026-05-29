@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accedi — AuraBanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── Styles spécifiques à la page de connexion ── */
+
+    /* Mise en page deux colonnes */
+    .auth-layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── PANNEAU GAUCHE — Illustration décorative ── */
+    .auth-panel {
+      background: linear-gradient(160deg, #0D1018 0%, #1A120A 60%, #0D1018 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 50px;
+    }
+
+    /* Grille décorative en fond */
+    .auth-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
+    }
+
+    /* Lueur d'ambiance */
+    .auth-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Contenu du panneau gauche */
+    .panel-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 380px;
+    }
+
+    .panel-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 48px;
+    }
+    .panel-logo span { color: var(--gold); }
+
+    /* Illustration centrale — pile de cartes */
+    .panel-illustration {
+      position: relative;
+      height: 280px;
+      margin-bottom: 40px;
+    }
+
+    /* Cartes empilées illustratives */
+    .card-stack {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+    }
+
+    .cs-card {
+      position: absolute;
+      width: 240px;
+      height: 150px;
+      border-radius: 14px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(201,168,76, 0.15);
+    }
+    .cs-card-1 {
+      background: linear-gradient(135deg, #1C1408, #2A1C0C);
+      box-shadow: 0 20px 60px rgba(0,0,0, 0.5);
+      transform: translate(-50%, -50%) rotate(-6deg) translateY(20px);
+      animation: float1 7s ease-in-out infinite;
+    }
+    .cs-card-2 {
+      background: linear-gradient(135deg, #180810, #200D16);
+      box-shadow: 0 15px 40px rgba(0,0,0, 0.4);
+      transform: translate(-50%, -50%) rotate(3deg) translateY(-5px);
+      animation: float2 6s ease-in-out infinite 1s;
+    }
+    .cs-card-3 {
+      background: linear-gradient(135deg, #0D1018, #161C2E);
+      box-shadow: 0 30px 80px rgba(0,0,0, 0.6);
+      transform: translate(-50%, -50%) rotate(-1deg);
+      animation: float3 8s ease-in-out infinite 0.5s;
+    }
+    .cs-card-3::after {
+      content: 'AuraBanca';
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .cs-card-chip {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 28px;
+      height: 22px;
+      background: linear-gradient(135deg, #B8860B, #DAA520);
+      border-radius: 4px;
+    }
+    .cs-number {
+      position: absolute;
+      bottom: 40px;
+      left: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: rgba(201,168,76, 0.7);
+    }
+    .cs-bottom {
+      position: absolute;
+      bottom: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cs-name {
+      font-size: 0.62rem;
+      color: rgba(201,168,76, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-6deg) translateY(20px); }
+      50%       { transform: translate(-50%, -50%) rotate(-6deg) translateY(28px); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(-50%, -50%) rotate(3deg) translateY(-5px); }
+      50%       { transform: translate(-50%, -50%) rotate(3deg) translateY(-12px); }
+    }
+    @keyframes float3 {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-1deg) translateY(0); }
+      50%       { transform: translate(-50%, -50%) rotate(-1deg) translateY(-8px); }
+    }
+
+    .panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .panel-desc {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    /* Indicateurs de confiance sur le panneau */
+    .panel-badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(201,168,76, 0.06);
+      border: 1px solid rgba(201,168,76, 0.12);
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text2);
+    }
+
+    /* ── PANNEAU DROIT — Formulaire de connexion ── */
+    .auth-form-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 60px;
+      background: var(--bg);
+    }
+
+    .auth-form-box {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .auth-header {
+      margin-bottom: 36px;
+    }
+    .auth-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .auth-header p {
+      font-size: 0.88rem;
+      color: var(--text2);
+    }
+    .auth-header p a { color: var(--gold); font-weight: 500; }
+
+    /* Ligne dorée sous le titre */
+    .auth-header-line {
+      width: 40px;
+      height: 2px;
+      background: var(--grad);
+      border-radius: 2px;
+      margin: 12px 0;
+    }
+
+    /* Champ mot de passe avec toggle */
+    .pwd-field {
+      position: relative;
+    }
+    .pwd-field .form-input {
+      padding-right: 46px;
+    }
+
+    /* Lien mot de passe oublié */
+    .forgot-link {
+      display: block;
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--text3);
+      margin-top: -12px;
+      margin-bottom: 20px;
+      transition: var(--t-fast);
+    }
+    .forgot-link:hover { color: var(--gold); }
+
+    /* Footer du formulaire */
+    .auth-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.83rem;
+      color: var(--text2);
+    }
+    .auth-footer a { color: var(--gold); font-weight: 600; }
+
+    /* Séparateur 2FA */
+    .twofa-section {
+      display: none;
+      animation: slideUp 0.3s ease;
+    }
+    .twofa-section.show { display: block; }
+
+    .twofa-hint {
+      font-size: 0.8rem;
+      color: var(--text2);
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Input code 2FA large */
+    .otp-input {
+      text-align: center;
+      font-size: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.4em;
+      padding: 16px;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--r-md);
+      color: var(--gold);
+      width: 100%;
+      outline: none;
+      transition: var(--t-fast);
+    }
+    .otp-input:focus {
+      border-color: rgba(201,168,76, 0.45);
+      box-shadow: 0 0 0 3px rgba(201,168,76, 0.08);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .auth-layout { grid-template-columns: 1fr; }
+      .auth-panel { display: none; }
+      .auth-form-side { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Conteneur toasts -->
+<div id="toast-container"></div>
+
+<div class="auth-layout">
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- PANNEAU GAUCHE — Décoratif                        -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="auth-panel">
+    <div class="panel-content">
+
+      <div class="panel-logo">Aura<span>Banca</span></div>
+
+      <!-- Illustration cartes empilées -->
+      <div class="panel-illustration">
+        <div class="card-stack">
+          <div class="cs-card cs-card-1"></div>
+          <div class="cs-card cs-card-2"></div>
+          <div class="cs-card cs-card-3">
+            <div class="cs-card-chip"></div>
+            <div class="cs-number">•••• •••• •••• 4821</div>
+            <div class="cs-bottom">
+              <div class="cs-name">Marco Rossi</div>
+              <div class="cs-name">09/28</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="panel-title">Bentornato<br/>su AuraBanca</h2>
+      <p class="panel-desc">
+        Accedi al tuo conto e gestisci le tue finanze in modo semplice, sicuro ed elegante.
+      </p>
+
+      <div class="panel-badges">
+        <div class="panel-badge"><span>🔒</span> SSL 256-bit</div>
+        <div class="panel-badge"><span>🛡️</span> 2FA disponibile</div>
+        <div class="panel-badge"><span>⚡</span> Accesso istantaneo</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- PANNEAU DROIT — Formulaire de connexion           -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="auth-form-side">
+    <div class="auth-form-box">
+
+      <!-- En-tête formulaire -->
+      <div class="auth-header">
+        <a href="index.html" style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:700; color:var(--gold); display:flex; align-items:center; gap:6px; margin-bottom:28px;">
+          ← AuraBanca
+        </a>
+        <h1>Accedi al conto</h1>
+        <div class="auth-header-line"></div>
+        <p>Non hai ancora un conto? <a href="register.html">Registrati ora →</a></p>
+      </div>
+
+      <!-- Message d'alerte global -->
+      <div class="alert" id="loginAlert"></div>
+
+      <!-- ── FORMULARIO DI LOGIN (Step 1) ── -->
+      <div id="loginStep1">
+        <div class="form-group">
+          <label class="form-label">Indirizzo Email</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">✉</span>
+            <input
+              type="email"
+              class="form-input"
+              id="loginEmail"
+              placeholder="la.tua@email.it"
+              autocomplete="email"
+              autofocus
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="pwd-field">
+            <input
+              type="password"
+              class="form-input"
+              id="loginPassword"
+              placeholder="••••••••••"
+              autocomplete="current-password"
+            />
+            <button class="toggle-pwd" id="togglePwd" type="button">👁</button>
+          </div>
+        </div>
+
+        <!-- Lien mot de passe oublié -->
+        <a href="forgot-password.html" class="forgot-link">Hai dimenticato la password?</a>
+
+        <!-- Bouton de connexion -->
+        <button class="btn btn-primary btn-full btn-lg" id="loginBtn" onclick="handleLogin()">
+          <span id="loginBtnText">Accedi al conto</span>
+          <div class="spinner" id="loginSpinner" style="display:none;"></div>
+        </button>
+
+        <!-- Mention de sécurité -->
+        <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-top:16px;">
+          <span style="font-size:0.7rem; color:var(--text3);">🔒 Connessione sicura e crittografata</span>
+        </div>
+      </div>
+
+      <!-- ── STEP 2 — Verifica 2FA ── -->
+      <div class="twofa-section" id="loginStep2">
+        <div style="text-align:center; margin-bottom:24px;">
+          <div style="font-size:2.5rem; margin-bottom:12px;">🔐</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:var(--text); margin-bottom:6px;">Verifica l'identità</div>
+          <p class="twofa-hint">
+            Il tuo conto è protetto con l'autenticazione a due fattori.<br/>
+            Inserisci il codice a 6 cifre dalla tua app di autenticazione.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <input
+            type="text"
+            class="otp-input"
+            id="totpCode"
+            placeholder="000000"
+            maxlength="6"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+          />
+        </div>
+
+        <button class="btn btn-primary btn-full btn-lg" id="verify2faBtn" onclick="handleVerify2FA()" style="margin-top:8px;">
+          <span id="verify2faBtnText">Verifica e Accedi</span>
+          <div class="spinner" id="verify2faSpinner" style="display:none;"></div>
+        </button>
+
+        <button onclick="backToStep1()" style="display:block; width:100%; text-align:center; margin-top:14px; background:none; border:none; color:var(--text3); font-size:0.82rem; cursor:pointer; padding:8px; font-family:'Inter',sans-serif;">
+          ← Torna al login
+        </button>
+      </div>
+
+      <!-- Lien inscription -->
+      <div class="divider-text">oppure</div>
+      <div class="auth-footer">
+        Non hai un conto? <a href="register.html">Crea il tuo conto gratuitamente →</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =============================================================
+   Page de connexion AuraBanca
+   - Authentification email + mot de passe
+   - Gestion du 2FA (TOTP)
+   - Redirection selon le rôle (admin/user)
+   ============================================================= */
+
+// URL de l'API backend (configurable)
+const API_BASE = window.API_BASE || 'https://aurabanca-backend.onrender.com/api/v1';
+
+// Token stocké temporairement pour le flux 2FA
+let tempToken = null;
+
+// ── Toggle affichage mot de passe ──────────────────────
+document.getElementById('togglePwd').addEventListener('click', function() {
+  const input = document.getElementById('loginPassword');
+  const isText = input.type === 'text';
+  input.type = isText ? 'password' : 'text';
+  this.textContent = isText ? '👁' : '🙈';
+});
+
+// ── Raccourci clavier — touche Entrée ──────────────────
+document.getElementById('loginPassword').addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleLogin();
+});
+document.getElementById('loginEmail').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('loginPassword').focus();
+});
+
+// Filtrage du code TOTP (chiffres uniquement)
+document.getElementById('totpCode').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g, '').slice(0, 6);
+  // Auto-soumission quand 6 chiffres sont saisis
+  if (this.value.length === 6) handleVerify2FA();
+});
+
+// ── Affiche une alerte dans le formulaire ──────────────
+function showAlert(msg, type = 'error') {
+  const el = document.getElementById('loginAlert');
+  el.className = `alert alert-${type} show`;
+  el.innerHTML = (type === 'error' ? '⚠ ' : type === 'success' ? '✓ ' : 'ℹ ') + msg;
+  // Auto-masquage après 5 secondes pour les succès
+  if (type === 'success') setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+function hideAlert() {
+  document.getElementById('loginAlert').classList.remove('show');
+}
+
+// ── Affiche un toast de notification ──────────────────
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  const icons = { success: '✓', error: '⚠', info: '✦' };
+  toast.innerHTML = `<span>${icons[type] || '✦'}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.style.opacity = '0', 3000);
+  setTimeout(() => toast.remove(), 3400);
+}
+
+// ── Gestion de l'état du bouton de login ──────────────
+function setLoginLoading(loading) {
+  const btn = document.getElementById('loginBtn');
+  const txt = document.getElementById('loginBtnText');
+  const spin = document.getElementById('loginSpinner');
+  btn.disabled = loading;
+  txt.style.display = loading ? 'none' : '';
+  spin.style.display = loading ? 'block' : 'none';
+}
+
+// ── Gestion de l'état du bouton 2FA ───────────────────
+function setVerify2FALoading(loading) {
+  const btn = document.getElementById('verify2faBtn');
+  const txt = document.getElementById('verify2faBtnText');
+  const spin = document.getElementById('verify2faSpinner');
+  btn.disabled = loading;
+  txt.style.display = loading ? 'none' : '';
+  spin.style.display = loading ? 'block' : 'none';
+}
+
+// ── Retour au step 1 depuis le 2FA ─────────────────────
+function backToStep1() {
+  document.getElementById('loginStep2').classList.remove('show');
+  document.getElementById('loginStep1').style.display = 'block';
+  document.getElementById('totpCode').value = '';
+  hideAlert();
+  tempToken = null;
+}
+
+// ── Vérification des champs du formulaire ──────────────
+function validateLoginForm() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if (!email) {
+    showAlert('Inserisci il tuo indirizzo email.');
+    document.getElementById('loginEmail').focus();
+    return false;
+  }
+  // Validation simple du format email
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAlert('L\'indirizzo email non è valido.');
+    document.getElementById('loginEmail').focus();
+    return false;
+  }
+  if (!password) {
+    showAlert('Inserisci la tua password.');
+    document.getElementById('loginPassword').focus();
+    return false;
+  }
+  return true;
+}
+
+// ── Soumission du formulaire de connexion ──────────────
+async function handleLogin() {
+  if (!validateLoginForm()) return;
+  hideAlert();
+  setLoginLoading(true);
+
+  const email    = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      // Erreur de connexion (email/mot de passe incorrects, compte suspendu, etc.)
+      showAlert(data.message || 'Email o password non corretti. Riprova.');
+      setLoginLoading(false);
+      return;
+    }
+
+    // Connexion réussie — vérifie si le 2FA est requis
+    if (data.requiresTwoFactor) {
+      // Stocke le token temporaire pour le flux 2FA
+      tempToken = data.tempToken;
+      // Affiche le step 2 (saisie du code TOTP)
+      document.getElementById('loginStep1').style.display = 'none';
+      document.getElementById('loginStep2').classList.add('show');
+      setTimeout(() => document.getElementById('totpCode').focus(), 100);
+      setLoginLoading(false);
+      return;
+    }
+
+    // Connexion sans 2FA — sauvegarde le token et redirige
+    handleLoginSuccess(data);
+
+  } catch (err) {
+    // Erreur réseau ou serveur inaccessible
+    showAlert('Servizio temporaneamente non disponibile. Riprova tra qualche minuto.');
+    setLoginLoading(false);
+    console.error('[LOGIN]', err);
+  }
+}
+
+// ── Vérification du code TOTP (2FA) ───────────────────
+async function handleVerify2FA() {
+  const code = document.getElementById('totpCode').value.trim();
+
+  if (code.length !== 6) {
+    showAlert('Il codice deve essere di 6 cifre.');
+    return;
+  }
+
+  hideAlert();
+  setVerify2FALoading(true);
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/verify-2fa`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ tempToken, code }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showAlert(data.message || 'Codice non valido. Controlla la tua app di autenticazione.');
+      document.getElementById('totpCode').value = '';
+      document.getElementById('totpCode').focus();
+      setVerify2FALoading(false);
+      return;
+    }
+
+    // 2FA vérifié — connexion complète
+    handleLoginSuccess(data);
+
+  } catch (err) {
+    showAlert('Errore durante la verifica. Riprova.');
+    setVerify2FALoading(false);
+    console.error('[2FA]', err);
+  }
+}
+
+// ── Traitement final après connexion réussie ───────────
+function handleLoginSuccess(data) {
+  // Sauvegarde le token JWT dans le localStorage
+  localStorage.setItem('token', data.token);
+
+  // Sauvegarde les informations basiques de l'utilisateur
+  if (data.user) {
+    localStorage.setItem('user', JSON.stringify({
+      id:        data.user.id || data.user._id,
+      firstName: data.user.firstName,
+      lastName:  data.user.lastName,
+      email:     data.user.email,
+      role:      data.user.role,
+    }));
+  }
+
+  showToast('Accesso effettuato con successo!', 'success');
+
+  // Redirige selon le rôle de l'utilisateur
+  setTimeout(() => {
+    if (data.user && data.user.role === 'admin') {
+      window.location.href = 'admin.html';
+    } else {
+      window.location.href = 'dashboard.html';
+    }
+  }, 600);
+}
+
+// ── Vérifie si l'utilisateur est déjà connecté ────────
+(function checkAuth() {
+  const token = localStorage.getItem('token');
+  const user  = JSON.parse(localStorage.getItem('user') || '{}');
+  if (token) {
+    // Déjà connecté — redirige immédiatement
+    if (user.role === 'admin') {
+      window.location.href = 'admin.html';
+    } else {
+      window.location.href = 'dashboard.html';
+    }
+  }
+})();
+</script>
+</body>
+</html>

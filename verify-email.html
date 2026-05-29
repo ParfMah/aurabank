@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verifica Email — AuraBanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── Layout centré ── */
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    /* Décoration de fond */
+    .bg-deco {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .bg-deco-1 {
+      top: -200px; left: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+    }
+    .bg-deco-2 {
+      bottom: -200px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(45,212,191,0.04) 0%, transparent 70%);
+    }
+
+    /* Carte principale */
+    .verify-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 52px 48px;
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    /* Bande dorée supérieure */
+    .verify-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad);
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+    }
+
+    /* Logo */
+    .v-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center; gap: 8px;
+      margin-bottom: 36px;
+    }
+    .v-logo .lm {
+      width: 28px; height: 28px;
+      background: var(--grad); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 900; color: #fff;
+    }
+    .v-logo span { color: var(--gold); }
+
+    /* Icona animata */
+    .verify-icon {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: rgba(201,168,76, 0.06);
+      border: 2px solid rgba(201,168,76, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 24px;
+      animation: iconPulse 3s ease-in-out infinite;
+    }
+    @keyframes iconPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+      50%       { box-shadow: 0 0 0 12px rgba(201,168,76,0.08); }
+    }
+
+    /* Icona stato */
+    .verify-icon.success {
+      background: rgba(45,212,191, 0.08);
+      border-color: rgba(45,212,191, 0.20);
+      animation: none;
+    }
+    .verify-icon.error {
+      background: rgba(232,54,74, 0.08);
+      border-color: rgba(232,54,74, 0.20);
+      animation: none;
+    }
+    .verify-icon.loading {
+      background: rgba(201,168,76, 0.06);
+      border-color: rgba(201,168,76, 0.15);
+    }
+
+    .verify-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--text); margin-bottom: 12px;
+    }
+
+    .verify-sub {
+      font-size: 0.88rem; color: var(--text2);
+      line-height: 1.7; margin-bottom: 28px;
+    }
+
+    /* Email evidenziata */
+    .email-highlight {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(201,168,76, 0.06);
+      border: 1px solid rgba(201,168,76, 0.15);
+      border-radius: var(--r-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 24px;
+      word-break: break-all;
+    }
+
+    /* Contatore per reinvio */
+    .resend-wrap {
+      margin-top: 20px;
+      font-size: 0.83rem;
+      color: var(--text2);
+    }
+    .resend-btn {
+      background: none; border: none;
+      color: var(--gold); font-weight: 600;
+      cursor: pointer; font-size: 0.83rem;
+      font-family: 'Inter', sans-serif;
+      padding: 0; transition: var(--t-fast);
+    }
+    .resend-btn:hover { color: var(--gold-light); }
+    .resend-btn:disabled { color: var(--text3); cursor: not-allowed; }
+
+    .countdown {
+      display: inline-block;
+      color: var(--text3); font-weight: 500;
+    }
+
+    /* Steps informativi */
+    .info-steps {
+      text-align: left;
+      background: var(--surf);
+      border: 1px solid var(--border2);
+      border-radius: var(--r-md);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .info-step {
+      display: flex; align-items: flex-start;
+      gap: 12px; padding: 8px 0;
+    }
+    .info-step:not(:last-child) {
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .step-num-small {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(201,168,76, 0.10);
+      border: 1px solid rgba(201,168,76, 0.20);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700;
+      color: var(--gold); flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-text {
+      font-size: 0.8rem; color: var(--text2); line-height: 1.5;
+    }
+    .step-text strong { color: var(--text); }
+
+    /* Vista loading */
+    #loadingView { display: block; }
+    /* Vista successo */
+    #successView { display: none; }
+    /* Vista errore */
+    #errorView   { display: none; }
+    /* Vista attesa (quando non c'è token) */
+    #waitingView { display: none; }
+
+    @media (max-width: 480px) {
+      .verify-card { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-deco bg-deco-1"></div>
+<div class="bg-deco bg-deco-2"></div>
+<div id="toast-container"></div>
+
+<div class="verify-card">
+
+  <!-- Logo -->
+  <a href="index.html" class="v-logo">
+    <div class="lm">A</div>
+    Aura<span>Banca</span>
+  </a>
+
+  <!-- ══ Vista: Verifica in corso ══ -->
+  <div id="loadingView">
+    <div class="verify-icon loading">
+      <div class="spinner spinner-lg"></div>
+    </div>
+    <h1 class="verify-title">Verifica in corso…</h1>
+    <p class="verify-sub">Stiamo verificando il tuo indirizzo email. Attendi un momento.</p>
+  </div>
+
+  <!-- ══ Vista: Successo ══ -->
+  <div id="successView">
+    <div class="verify-icon success">✅</div>
+    <h1 class="verify-title">Email verificata!</h1>
+    <p class="verify-sub">
+      Il tuo indirizzo email è stato verificato con successo.<br/>
+      Il tuo conto AuraBanca è ora completamente attivo.
+    </p>
+    <a href="login.html" class="btn btn-primary btn-full btn-lg" style="margin-bottom:14px;">
+      ✦ Accedi al conto
+    </a>
+    <a href="index.html" style="font-size:0.8rem; color:var(--text3); display:block;">
+      Torna alla homepage
+    </a>
+  </div>
+
+  <!-- ══ Vista: Errore token ══ -->
+  <div id="errorView">
+    <div class="verify-icon error">❌</div>
+    <h1 class="verify-title">Link non valido</h1>
+    <p class="verify-sub">
+      Il link di verifica non è valido o è scaduto.<br/>
+      I link di verifica sono validi per <strong style="color:var(--text);">24 ore</strong>.
+    </p>
+    <a href="#" class="btn btn-primary btn-full" id="resendFromError" onclick="resendEmail()">
+      <span id="resendErrTxt">✉ Invia un nuovo link</span>
+      <div class="spinner" id="resendErrSpin" style="display:none;"></div>
+    </a>
+    <div class="resend-wrap" style="margin-top:16px;">
+      <a href="login.html" style="font-size:0.82rem; color:var(--text3);">← Torna al login</a>
+    </div>
+  </div>
+
+  <!-- ══ Vista: In attesa (registrazione completata, email inviata) ══ -->
+  <div id="waitingView">
+    <div class="verify-icon">📧</div>
+    <h1 class="verify-title">Controlla la tua email</h1>
+    <p class="verify-sub">
+      Abbiamo inviato un link di verifica a:
+    </p>
+    <div class="email-highlight" id="waitingEmail">la.tua@email.it</div>
+
+    <!-- Steps informativi -->
+    <div class="info-steps">
+      <div class="info-step">
+        <div class="step-num-small">1</div>
+        <div class="step-text">Apri la tua casella email e cerca un messaggio da <strong>noreply@aurabanca.it</strong></div>
+      </div>
+      <div class="info-step">
+        <div class="step-num-small">2</div>
+        <div class="step-text">Clicca sul pulsante <strong>"Verifica email"</strong> all'interno del messaggio</div>
+      </div>
+      <div class="info-step">
+        <div class="step-num-small">3</div>
+        <div class="step-text">Verrai reindirizzato qui e il tuo conto sarà immediatamente attivo</div>
+      </div>
+    </div>
+
+    <!-- Reinvio email -->
+    <div class="resend-wrap">
+      Non hai ricevuto l'email?
+      <button class="resend-btn" id="resendBtn" onclick="resendEmail()">Invia di nuovo</button>
+      <span class="countdown" id="countdown" style="display:none;"></span>
+    </div>
+
+    <div style="margin-top:18px; padding-top:18px; border-top:1px solid var(--border2);">
+      <a href="login.html" style="font-size:0.8rem; color:var(--text3);">← Torna al login</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =============================================================
+   Page de vérification d'email AuraBanca
+   Scénarios gérés :
+   1. URL avec token → vérification automatique
+   2. URL sans token + email en localStorage → vue d'attente
+   3. Token invalide/expiré → vue erreur avec renvoi
+   ============================================================= */
+
+const API_BASE = window.API_BASE || 'https://aurabanca-backend.onrender.com/api/v1';
+
+// Extrait le token et l'email depuis l'URL
+const params     = new URLSearchParams(window.location.search);
+const emailToken = params.get('token');
+const emailParam = params.get('email');
+
+// Email stocké après inscription (pour le renvoi)
+const storedEmail = emailParam
+  || localStorage.getItem('pendingVerifyEmail')
+  || '';
+
+// Compteur de secondes avant de pouvoir renvoyer l'email
+let resendCountdown = 0;
+let countdownTimer  = null;
+
+/* ── Point d'entrée ───────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  if (emailToken) {
+    // Token présent dans l'URL → lance la vérification
+    verifyEmailToken(emailToken);
+  } else if (storedEmail) {
+    // Pas de token mais email connu → vue d'attente
+    showView('waitingView');
+    document.getElementById('waitingEmail').textContent = storedEmail;
+  } else {
+    // Aucune information → redirige vers la homepage
+    window.location.href = 'index.html';
+  }
+});
+
+/* ── Affiche une vue ──────────────────────────────────── */
+function showView(viewId) {
+  ['loadingView','successView','errorView','waitingView'].forEach(id => {
+    document.getElementById(id).style.display = id === viewId ? 'block' : 'none';
+  });
+}
+
+/* ── Vérifie le token auprès de l'API ────────────────── */
+async function verifyEmailToken(token) {
+  showView('loadingView');
+
+  try {
+    const res  = await fetch(`${API_BASE}/auth/verify-email`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ token }),
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      // Verification réussie
+      // Supprime l'email en attente du localStorage
+      localStorage.removeItem('pendingVerifyEmail');
+      // Nettoie l'URL
+      history.replaceState({}, '', '/verify-email.html');
+      showView('successView');
+
+      // Auto-redirect vers le login après 4 secondes
+      setTimeout(() => { window.location.href = 'login.html'; }, 4000);
+
+    } else {
+      // Token invalide ou expiré
+      showView('errorView');
+    }
+
+  } catch (_) {
+    // Erreur réseau
+    showView('errorView');
+  }
+}
+
+/* ── Renvoie l'email de vérification ─────────────────── */
+async function resendEmail() {
+  // Empêche le renvoi si le compte à rebours est actif
+  if (resendCountdown > 0) return;
+
+  const email = storedEmail || prompt('Inserisci il tuo indirizzo email:');
+  if (!email) return;
+
+  // Désactive le bouton et affiche un spinner
+  const btnWait  = document.getElementById('resendBtn');
+  const btnErr   = document.getElementById('resendFromError');
+  const errTxt   = document.getElementById('resendErrTxt');
+  const errSpin  = document.getElementById('resendErrSpin');
+
+  if (btnWait)  { btnWait.disabled = true; btnWait.textContent = '…'; }
+  if (errTxt)   errTxt.style.display  = 'none';
+  if (errSpin)  errSpin.style.display = 'block';
+  if (btnErr)   btnErr.disabled = true;
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/resend-verification`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ email }),
+    });
+
+    if (res.ok) {
+      showToast('Email di verifica inviata!', 'success');
+      // Lance le compte à rebours de 60 secondes
+      startCountdown(60);
+      // Affiche la vue d'attente si on était sur la vue erreur
+      if (email) {
+        document.getElementById('waitingEmail').textContent = email;
+        localStorage.setItem('pendingVerifyEmail', email);
+        showView('waitingView');
+      }
+    } else {
+      showToast('Errore durante l\'invio. Riprova.', 'error');
+    }
+
+  } catch (_) {
+    showToast('Servizio non disponibile. Riprova.', 'error');
+  } finally {
+    if (errTxt)  errTxt.style.display  = '';
+    if (errSpin) errSpin.style.display = 'none';
+    if (btnErr)  btnErr.disabled = false;
+  }
+}
+
+/* ── Compte à rebours pour le renvoi ─────────────────── */
+function startCountdown(seconds) {
+  resendCountdown = seconds;
+  const btnWait   = document.getElementById('resendBtn');
+  const countdown = document.getElementById('countdown');
+
+  if (btnWait)   { btnWait.disabled = true; btnWait.style.display = 'none'; }
+  if (countdown) { countdown.style.display = 'inline'; }
+
+  countdownTimer = setInterval(() => {
+    resendCountdown--;
+    if (countdown) countdown.textContent = ` (disponibile tra ${resendCountdown}s)`;
+
+    if (resendCountdown <= 0) {
+      clearInterval(countdownTimer);
+      if (btnWait)   { btnWait.disabled = false; btnWait.textContent = 'Invia di nuovo'; btnWait.style.display = ''; }
+      if (countdown) countdown.style.display = 'none';
+    }
+  }, 1000);
+}
+
+/* ── Toast ────────────────────────────────────────────── */
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  const icons = { success:'✓', error:'⚠', info:'✦' };
+  t.innerHTML = `<span>${icons[type]||'✦'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity 0.4s'; }, 3500);
+  setTimeout(() => t.remove(), 4000);
+}
+</script>
+</body>
+</html>

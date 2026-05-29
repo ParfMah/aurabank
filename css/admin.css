@@ -1,0 +1,611 @@
+/* ============================================================
+   AuraBanca — Feuille de style du Panel Admin
+   Thème : rouge foncé + or — distincts du dashboard client
+   Commentaires : Français
+   ============================================================ */
+
+/* ── Layout principal de l'admin ───────────────────────────── */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ── SIDEBAR ADMIN ──────────────────────────────────────────── */
+.admin-sidebar {
+  background: #080B10;
+  border-right: 1px solid rgba(232,54,74, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 220px;
+  z-index: 100;
+  overflow-y: auto;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Logo section de la sidebar admin */
+.admin-sidebar-logo {
+  padding: 20px 18px;
+  border-bottom: 1px solid rgba(232,54,74, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo-mark-admin {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, #E8364A, #C9A84C);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 900; color: #fff;
+  flex-shrink: 0;
+}
+
+.admin-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--text);
+  line-height: 1;
+}
+
+/* Étiquette "Pannello Admin" sous le logo */
+.admin-role-tag {
+  font-size: 0.62rem; font-weight: 700;
+  color: var(--red-light); text-transform: uppercase;
+  letter-spacing: 0.08em; margin-top: 3px;
+}
+
+/* Navigation admin */
+.admin-nav {
+  flex: 1;
+  padding: 14px 10px;
+  overflow-y: auto;
+}
+
+.anav-group-label {
+  font-size: 0.62rem; font-weight: 700;
+  color: var(--text3); text-transform: uppercase;
+  letter-spacing: 0.1em; padding: 0 8px;
+  margin-bottom: 5px; margin-top: 4px;
+}
+
+.anav-list {
+  list-style: none;
+  margin-bottom: 6px;
+}
+
+/* Éléments de navigation admin */
+.anav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  font-size: 0.84rem; font-weight: 500;
+  color: var(--text2);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--t-fast);
+  margin-bottom: 1px;
+  position: relative;
+}
+.anav-item:hover {
+  background: rgba(232,54,74, 0.05);
+  color: var(--text);
+}
+
+/* Élément actif — indicateur rouge */
+.anav-item.active {
+  background: rgba(232,54,74, 0.08);
+  color: var(--red-light);
+  border: 1px solid rgba(232,54,74, 0.12);
+}
+.anav-item.active::before {
+  content: '';
+  position: absolute; left: -10px; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 16px;
+  background: linear-gradient(180deg, var(--red), var(--gold));
+  border-radius: 0 3px 3px 0;
+}
+
+.anav-icon {
+  width: 16px; text-align: center;
+  font-size: 0.85rem; flex-shrink: 0;
+}
+
+/* Badge de compteur dans la sidebar (ex: "5 en attente") */
+.anav-badge {
+  margin-left: auto;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.62rem; font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+.anav-badge-gold {
+  background: rgba(201,168,76, 0.15);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76, 0.25);
+}
+
+/* Pied de sidebar admin */
+.admin-sidebar-footer {
+  padding: 14px 10px;
+  border-top: 1px solid rgba(232,54,74, 0.08);
+  flex-shrink: 0;
+}
+
+.admin-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  font-size: 0.84rem; font-weight: 500;
+  color: var(--text3);
+  background: none; border: none;
+  cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: var(--t-fast); text-align: left;
+}
+.admin-logout-btn:hover {
+  background: rgba(232,54,74, 0.08);
+  color: var(--red-light);
+}
+
+/* ── ZONE PRINCIPALE ADMIN ──────────────────────────────────── */
+.admin-main {
+  margin-left: 220px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ADMIN ───────────────────────────────────────────── */
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 60px;
+  background: rgba(8,11,16, 0.90);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(232,54,74, 0.08);
+  position: sticky; top: 0; z-index: 50;
+  flex-shrink: 0;
+}
+
+.admin-header-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.admin-page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--text);
+  line-height: 1;
+}
+
+/* Fil d'Ariane (breadcrumb) */
+.admin-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem; color: var(--text3); margin-top: 2px;
+}
+.bc-sep { color: var(--text3); opacity: 0.5; }
+
+.admin-header-right {
+  display: flex; align-items: center; gap: 14px;
+}
+
+/* Horloge dans le header */
+.admin-time {
+  font-size: 0.78rem; font-weight: 500;
+  color: var(--text3); font-family: 'Courier New', monospace;
+}
+
+/* Avatar admin */
+.admin-avatar {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--red), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; color: #fff;
+  cursor: pointer;
+}
+
+/* ── SECTIONS ADMIN ─────────────────────────────────────────── */
+.admin-section {
+  display: none;
+  padding: 20px 24px;
+  flex: 1;
+  animation: fadeIn 0.2s ease;
+}
+.admin-section.active { display: block; }
+
+/* ── PANNEAUX ADMIN ─────────────────────────────────────────── */
+.admin-panel {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  padding: 20px;
+}
+
+.admin-panel-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px; gap: 12px; flex-wrap: wrap;
+}
+
+.admin-panel-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--text);
+}
+
+/* ── KPI CARDS ──────────────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: var(--t-med);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card:hover {
+  border-color: rgba(232,54,74, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Décoration en coin */
+.kpi-card::after {
+  content: '';
+  position: absolute; bottom: 0; right: 0;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: rgba(255,255,255, 0.015);
+  transform: translate(20px, 20px);
+}
+
+.kpi-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.kpi-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--text);
+  line-height: 1; margin-bottom: 3px;
+}
+
+.kpi-label {
+  font-size: 0.72rem; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+
+/* Delta d'évolution (+ ou -) */
+.kpi-delta {
+  font-size: 0.72rem; font-weight: 600;
+  margin-top: 4px;
+}
+.kpi-delta.positive { color: var(--teal); }
+.kpi-delta.negative { color: var(--red-light); }
+
+/* ── GRILLE OVERVIEW ADMIN ──────────────────────────────────── */
+.admin-overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ── LIGNES DE TABLEAU ADMIN ────────────────────────────────── */
+
+/* Avatar utilisateur dans le tableau */
+.user-table-avatar {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--grad);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.62rem; font-weight: 700; color: #fff;
+  margin-right: 8px; vertical-align: middle;
+  letter-spacing: 0.03em;
+}
+
+/* Boutons d'action dans le tableau */
+.table-actions {
+  display: flex; align-items: center;
+  justify-content: center; gap: 6px;
+}
+.tbl-action-btn {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; cursor: pointer;
+  transition: var(--t-fast); color: var(--text2);
+}
+.tbl-action-btn:hover { border-color: var(--border); color: var(--gold); }
+.tbl-action-btn.danger:hover {
+  border-color: rgba(232,54,74,0.30);
+  color: var(--red-light);
+  background: rgba(232,54,74, 0.06);
+}
+.tbl-action-btn.success-btn:hover {
+  border-color: rgba(45,212,191,0.30);
+  color: var(--teal);
+  background: rgba(45,212,191, 0.06);
+}
+
+/* ── MODALE TABS ────────────────────────────────────────────── */
+.modal-tabs {
+  display: flex; gap: 2px;
+  background: var(--surf);
+  border-radius: var(--r-md);
+  padding: 3px;
+}
+.mtab {
+  flex: 1;
+  padding: 8px 12px;
+  background: transparent;
+  border: none; border-radius: 10px;
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--text2); cursor: pointer;
+  transition: var(--t-fast); font-family: 'Inter', sans-serif;
+}
+.mtab:hover { color: var(--text); }
+.mtab.active {
+  background: var(--card2);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.modal-tab-content {
+  display: none;
+}
+.modal-tab-content.active { display: block; }
+
+/* ── DÉTAIL UTILISATEUR DANS LA MODALE ─────────────────────── */
+.user-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 16px;
+}
+.udetail-item {
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}
+.udetail-label {
+  font-size: 0.7rem; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
+}
+.udetail-val {
+  font-size: 0.85rem; font-weight: 500; color: var(--text);
+  word-break: break-all;
+}
+
+/* ── SOLDE ADMIN ────────────────────────────────────────────── */
+.admin-balance-stat {
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  padding: 14px;
+  text-align: center;
+}
+.abs-label {
+  font-size: 0.72rem; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
+}
+.abs-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--gold);
+}
+
+/* ── LIGNES D'ACTION ────────────────────────────────────────── */
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+}
+
+/* ── TOGGLE SWITCH ──────────────────────────────────────────── */
+.setting-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.setting-toggle-row:last-child { border-bottom: none; }
+
+/* Toggle switch style iOS */
+.toggle-switch {
+  position: relative;
+  width: 40px; height: 22px;
+  flex-shrink: 0;
+}
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: 22px;
+  transition: 0.3s;
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  left: 2px; bottom: 2px;
+  background: var(--text3);
+  border-radius: 50%;
+  transition: 0.3s;
+}
+.toggle-switch input:checked + .toggle-slider {
+  background: rgba(201,168,76, 0.15);
+  border-color: rgba(201,168,76, 0.40);
+}
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(18px);
+  background: var(--gold);
+}
+
+/* ── LOGS SYSTÈME ───────────────────────────────────────────── */
+.log-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.025);
+  font-size: 0.8rem;
+  font-family: 'Courier New', monospace;
+}
+.log-item:last-child { border-bottom: none; }
+.log-item.info  { border-left: 3px solid var(--blue); }
+.log-item.warn  { border-left: 3px solid var(--gold); }
+.log-item.error { border-left: 3px solid var(--red); }
+
+.log-time { color: var(--text3); flex-shrink: 0; white-space: nowrap; }
+.log-level { font-weight: 700; width: 44px; text-align: center; flex-shrink: 0; }
+.log-item.info  .log-level { color: var(--blue); }
+.log-item.warn  .log-level { color: var(--gold); }
+.log-item.error .log-level { color: var(--red-light); }
+.log-msg { color: var(--text2); word-break: break-all; }
+
+/* ── ÉTAT DU SYSTÈME ────────────────────────────────────────── */
+.system-status-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sys-stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+}
+.sys-stat-name {
+  font-size: 0.82rem; font-weight: 500; color: var(--text2);
+}
+.sys-stat-val {
+  font-size: 0.82rem; font-weight: 700; color: var(--teal);
+}
+
+/* Indicateur de statut online/offline */
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+.status-dot.online  { background: var(--teal); }
+.status-dot.offline { background: var(--red); animation: none; }
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── LISTE PRESTITI IN ATTESA (OVERVIEW) ────────────────────── */
+.pending-loan-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  margin-bottom: 8px;
+  transition: var(--t-fast);
+}
+.pending-loan-item:hover { border-color: rgba(201,168,76, 0.18); }
+.pending-loan-item:last-child { margin-bottom: 0; }
+
+.pli-icon {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: rgba(201,168,76, 0.08);
+  border: 1px solid rgba(201,168,76, 0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+}
+.pli-info { flex: 1; }
+.pli-name { font-size:0.84rem; font-weight:600; color:var(--text); margin-bottom:2px; }
+.pli-meta { font-size:0.73rem; color:var(--text2); }
+.pli-amount {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem; font-weight:700; color:var(--blue);
+  text-align:right; flex-shrink:0;
+}
+
+/* ── RECENT USERS LIST (OVERVIEW) ───────────────────────────── */
+.recent-user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255, 0.025);
+}
+.recent-user-item:last-child { border-bottom: none; }
+.rui-name { font-size:0.84rem; font-weight:600; color:var(--text); margin-bottom:2px; }
+.rui-email { font-size:0.73rem; color:var(--text2); }
+.rui-balance {
+  margin-left:auto; font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem; font-weight:700; color:var(--gold); flex-shrink:0;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .admin-overview-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+  .admin-sidebar.open { transform: translateX(0); }
+  .admin-main { margin-left: 0; }
+  .mobile-menu-btn { display: flex !important; }
+  .admin-header { padding: 0 16px; }
+  .admin-section { padding: 14px 16px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+}

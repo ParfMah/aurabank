@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — AuraBanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CONTENITORE PRINCIPALE LAYOUT                             -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="dash-layout">
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- SIDEBAR NAVIGATION                                       -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <a href="index.html" class="logo-link">
+        <div class="logo-mark">A</div>
+        <span>Aura<em>Banca</em></span>
+      </a>
+    </div>
+
+    <!-- Sezione utente -->
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">MR</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Marco Rossi</div>
+        <div class="user-plan">
+          <span class="badge badge-gold" style="font-size:0.62rem;">✦ Premium</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu di navigazione -->
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">Principale</div>
+      <ul class="nav-list">
+        <li>
+          <a href="#" class="nav-item active" data-section="overview">
+            <span class="nav-icon">◈</span>
+            <span>Panoramica</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" data-section="transactions">
+            <span class="nav-icon">↔</span>
+            <span>Movimenti</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" data-section="transfer">
+            <span class="nav-icon">→</span>
+            <span>Bonifico</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" data-section="scheduled">
+            <span class="nav-icon">⏱</span>
+            <span>Programmati</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-group-label" style="margin-top:20px;">Servizi</div>
+      <ul class="nav-list">
+        <li>
+          <a href="#" class="nav-item" data-section="loans">
+            <span class="nav-icon">🏦</span>
+            <span>Prestiti</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" data-section="deposit">
+            <span class="nav-icon">+</span>
+            <span>Ricarica conto</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" data-section="statements">
+            <span class="nav-icon">📄</span>
+            <span>Estratti conto</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" data-section="security">
+            <span class="nav-icon">🛡</span>
+            <span>Sicurezza</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Logout in fondo alla sidebar -->
+    <div class="sidebar-footer">
+      <button class="sidebar-logout" onclick="handleLogout()">
+        <span>⏻</span> Esci dal conto
+      </button>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- AREA CONTENUTO PRINCIPALE                                -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <main class="dash-main">
+
+    <!-- Header del dashboard -->
+    <header class="dash-header">
+      <!-- Pulsante hamburger mobile -->
+      <button class="mobile-menu-btn" id="mobileSidebarToggle">☰</button>
+
+      <div class="dash-header-left">
+        <h1 class="dash-page-title" id="pageTitle">Panoramica</h1>
+      </div>
+
+      <div class="dash-header-right">
+        <!-- Badge notifiche -->
+        <div class="notif-btn" id="notifBtn">
+          🔔
+          <span class="notif-dot" id="notifDot" style="display:none;"></span>
+        </div>
+        <!-- Avatar utente -->
+        <div class="header-avatar" id="headerAvatar" onclick="toggleSection('security')">MR</div>
+      </div>
+    </header>
+
+    <!-- Contenitore dei toast -->
+    <div id="toast-container"></div>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: PANORAMICA                                    -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="content-section active" id="section-overview">
+
+      <!-- Carte di saldo e statistiche rapide -->
+      <div class="stats-grid">
+
+        <!-- Carte saldo principale -->
+        <div class="balance-card">
+          <div class="balance-card-top">
+            <div>
+              <div class="balance-label">Saldo Disponibile</div>
+              <div class="balance-amount" id="balanceDisplay">
+                <span class="balance-currency">€</span>
+                <span class="balance-value" id="balanceValue">—</span>
+              </div>
+            </div>
+            <div class="balance-card-visual">
+              <div class="balance-icon">◈</div>
+            </div>
+          </div>
+          <div class="balance-card-bottom">
+            <div class="balance-iban">
+              <span style="color:var(--text3); font-size:0.72rem;">IBAN</span>
+              <span id="ibanDisplay" style="font-size:0.82rem; letter-spacing:0.04em; color:var(--text2);">IT60 X054 2811 1010 0000 0123 456</span>
+              <button class="copy-iban-btn" id="copyIbanBtn" title="Copia IBAN">⧉</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entrate del mese -->
+        <div class="stat-mini-card">
+          <div class="stat-mini-icon" style="background:rgba(45,212,191,0.10); border-color:rgba(45,212,191,0.20); color:var(--teal);">↑</div>
+          <div>
+            <div class="stat-mini-label">Entrate (mese)</div>
+            <div class="stat-mini-val teal" id="incomeDisplay">€ —</div>
+          </div>
+        </div>
+
+        <!-- Uscite del mese -->
+        <div class="stat-mini-card">
+          <div class="stat-mini-icon" style="background:rgba(232,54,74,0.10); border-color:rgba(232,54,74,0.20); color:var(--red-light);">↓</div>
+          <div>
+            <div class="stat-mini-label">Uscite (mese)</div>
+            <div class="stat-mini-val red" id="expenseDisplay">€ —</div>
+          </div>
+        </div>
+
+        <!-- Transazioni totali -->
+        <div class="stat-mini-card">
+          <div class="stat-mini-icon" style="background:rgba(201,168,76,0.10); border-color:rgba(201,168,76,0.20); color:var(--gold);">≡</div>
+          <div>
+            <div class="stat-mini-label">Transazioni</div>
+            <div class="stat-mini-val gold" id="txCountDisplay">—</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Griglia inferiore: ultimi movimenti + azioni rapide -->
+      <div class="overview-grid">
+
+        <!-- Ultimi movimenti -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Ultimi Movimenti</div>
+            <button class="panel-action" onclick="toggleSection('transactions')">Vedi tutti →</button>
+          </div>
+          <div id="recentTxList">
+            <div class="loading-zone">
+              <div class="spinner"></div> Caricamento movimenti…
+            </div>
+          </div>
+        </div>
+
+        <!-- Azioni rapide -->
+        <div>
+          <!-- Azioni rapide -->
+          <div class="panel" style="margin-bottom:16px;">
+            <div class="panel-header">
+              <div class="panel-title">Azioni Rapide</div>
+            </div>
+            <div class="quick-actions">
+              <button class="quick-action-btn" onclick="toggleSection('transfer')">
+                <div class="qa-icon" style="background:rgba(201,168,76,0.10);">→</div>
+                <span>Bonifico</span>
+              </button>
+              <button class="quick-action-btn" onclick="toggleSection('deposit')">
+                <div class="qa-icon" style="background:rgba(45,212,191,0.10);">+</div>
+                <span>Ricarica</span>
+              </button>
+              <button class="quick-action-btn" onclick="toggleSection('loans')">
+                <div class="qa-icon" style="background:rgba(75,142,255,0.10);">🏦</div>
+                <span>Prestito</span>
+              </button>
+              <button class="quick-action-btn" onclick="toggleSection('statements')">
+                <div class="qa-icon" style="background:rgba(232,54,74,0.10);">📄</div>
+                <span>Estratto</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Informazioni prestito attivo (se presente) -->
+          <div class="panel" id="activeLoanPanel" style="display:none;">
+            <div class="panel-header">
+              <div class="panel-title">Prestito Attivo</div>
+              <button class="panel-action" onclick="toggleSection('loans')">Dettagli →</button>
+            </div>
+            <div id="activeLoanSummary"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: MOVIMENTI                                     -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="content-section" id="section-transactions">
+
+      <!-- Filtri e ricerca -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Storico Movimenti</div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <select class="search-input" id="txFilter" style="max-width:160px; padding:9px 12px;" onchange="loadTransactions()">
+              <option value="">Tutti i tipi</option>
+              <option value="credit">Entrate</option>
+              <option value="debit">Uscite</option>
+              <option value="transfer">Bonifici</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ Esporta CSV</button>
+          </div>
+        </div>
+
+        <!-- Barra di ricerca -->
+        <div class="search-bar" style="margin-bottom:0;">
+          <input
+            type="text"
+            class="search-input"
+            id="txSearch"
+            placeholder="Cerca per descrizione, importo…"
+            oninput="debounceSearch()"
+          />
+        </div>
+      </div>
+
+      <!-- Tabella movimenti -->
+      <div class="panel" style="margin-top:16px;">
+        <div class="table-wrap">
+          <table class="table" id="txTable">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrizione</th>
+                <th>Tipo</th>
+                <th style="text-align:right;">Importo</th>
+                <th style="text-align:right;">Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody">
+              <tr><td colspan="5" style="text-align:center; padding:32px;">
+                <div class="loading-zone" style="padding:20px; justify-content:center;">
+                  <div class="spinner"></div> Caricamento…
+                </div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="txPagination"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: BONIFICO                                      -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="content-section" id="section-transfer">
+      <div class="form-panel-wrap">
+        <div class="panel form-panel">
+          <div class="panel-header">
+            <div class="panel-title">Esegui un Bonifico</div>
+          </div>
+
+          <div class="alert" id="transferAlert"></div>
+
+          <!-- Saldo disponibile per il bonifico -->
+          <div class="transfer-balance-hint">
+            <span>Saldo disponibile:</span>
+            <strong class="text-grad-gold" id="transferBalanceHint">€ —</strong>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Beneficiario (Nome e Cognome)</label>
+            <input type="text" class="form-input" id="tfRecipientName" placeholder="Mario Bianchi"/>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">IBAN del Beneficiario</label>
+            <input
+              type="text"
+              class="form-input"
+              id="tfIban"
+              placeholder="IT60 X054 2811 1010 0000 0123 456"
+              oninput="formatIBAN(this)"
+              maxlength="34"
+              style="font-family:'Courier New', monospace; letter-spacing:0.05em;"
+            />
+            <div class="iban-validity" id="ibanValidity"></div>
+          </div>
+
+          <!-- Importo e causale su due colonne -->
+          <div class="form-row-2" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="form-group">
+              <label class="form-label">Importo (€)</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon">€</span>
+                <input type="number" class="form-input" id="tfAmount" placeholder="0,00" min="0.01" step="0.01"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Valuta</label>
+              <select class="form-select" id="tfCurrency">
+                <option value="EUR">EUR — Euro</option>
+                <option value="USD">USD — Dollaro</option>
+                <option value="GBP">GBP — Sterlina</option>
+                <option value="CHF">CHF — Franco</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Causale</label>
+            <input type="text" class="form-input" id="tfDescription" placeholder="Pagamento affitto Giugno 2025" maxlength="140"/>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Data di Esecuzione</label>
+            <input type="date" class="form-input" id="tfDate"/>
+          </div>
+
+          <!-- Checkbox trasferimento programmato -->
+          <label style="display:flex; align-items:center; gap:10px; margin-bottom:20px; cursor:pointer;">
+            <input type="checkbox" id="tfScheduled" style="accent-color:var(--gold);" onchange="toggleScheduled()"/>
+            <span style="font-size:0.85rem; color:var(--text2);">Programma come bonifico ricorrente</span>
+          </label>
+
+          <!-- Opzioni ricorrenza (visibili solo se checkbox attivo) -->
+          <div id="scheduledOptions" style="display:none; background:rgba(201,168,76,0.04); border:1px solid var(--border); border-radius:var(--r-md); padding:16px; margin-bottom:20px;">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label">Frequenza</label>
+              <select class="form-select" id="tfFrequency">
+                <option value="weekly">Settimanale</option>
+                <option value="monthly" selected>Mensile</option>
+                <option value="quarterly">Trimestrale</option>
+                <option value="yearly">Annuale</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Termina il</label>
+              <input type="date" class="form-input" id="tfEndDate"/>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full btn-lg" id="transferBtn" onclick="handleTransfer()">
+            <span id="transferBtnText">✦ Esegui Bonifico</span>
+            <div class="spinner" id="transferSpinner" style="display:none;"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: TRASFERIMENTI PROGRAMMATI                     -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="content-section" id="section-scheduled">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Bonifici Programmati</div>
+          <button class="btn btn-primary btn-sm" onclick="toggleSection('transfer')">
+            + Nuovo Bonifico
+          </button>
+        </div>
+        <div id="scheduledList">
+          <div class="loading-zone"><div class="spinner"></div> Caricamento…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: PRESTITI                                      -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="content-section" id="section-loans">
+
+      <!-- Prestiti attivi -->
+      <div class="panel" id="activeLoansPanel">
+        <div class="panel-header">
+          <div class="panel-title">I tuoi Prestiti</div>
+          <button class="btn btn-primary btn-sm" onclick="showLoanModal()">+ Richiedi Prestito</button>
+        </div>
+        <div id="loansList">
+          <div class="loading-zone"><div class="spinner"></div> Caricamento prestiti…</div>
+        </div>
+      </div>
+
+      <!-- Simulatore prestito -->
+      <div class="panel" style="margin-top:16px;">
+        <div class="panel-header">
+          <div class="panel-title">Simulatore Prestito</div>
+        </div>
+        <div class="simulator-grid">
+          <div>
+            <div class="form-group">
+              <label class="form-label">Importo desiderato (€)</label>
+              <input type="range" id="simAmount" min="500" max="50000" step="500" value="5000"
+                oninput="updateSimulator()"/>
+              <div style="display:flex; justify-content:space-between; margin-top:4px;">
+                <span style="font-size:0.72rem; color:var(--text3);">€500</span>
+                <span style="font-size:0.85rem; font-weight:700; color:var(--gold);" id="simAmountVal">€5.000</span>
+                <span style="font-size:0.72rem; color:var(--text3);">€50.000</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Durata (mesi)</label>
+              <input type="range" id="simDuration" min="6" max="84" step="6" value="24"
+                oninput="updateSimulator()"/>
+              <div style="display:flex; justify-content:space-between; margin-top:4px;">
+                <span style="font-size:0.72rem; color:var(--text3);">6 mesi</span>
+                <span style="font-size:0.85rem; font-weight:700; color:var(--gold);" id="simDurationVal">24 mesi</span>
+                <span style="font-size:0.72rem; color:var(--text3);">84 mesi</span>
+              </div>
+            </div>
+          </div>
+          <!-- Risultato simulazione -->
+          <div class="sim-result">
+            <div class="sim-result-item">
+              <div class="sim-result-label">Rata mensile</div>
+              <div class="sim-result-val text-grad-gold" id="simMonthly">€ —</div>
+            </div>
+            <div class="sim-result-sep"></div>
+            <div class="sim-result-item">
+              <div class="sim-result-label">Totale da restituire</div>
+              <div class="sim-result-val" id="simTotal">€ —</div>
+            </div>
+            <div class="sim-result-item">
+              <div class="sim-result-label">Tasso annuo (TAN)</div>
+              <div class="sim-result-val" id="simRate">6,5%</div>
+            </div>
+            <button class="btn btn-primary btn-full" style="margin-top:16px;" onclick="showLoanModal()">
+              Richiedi questo prestito →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: RICARICA CONTO                               -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="content-section" id="section-deposit">
+      <div class="form-panel-wrap">
+        <div class="panel form-panel">
+          <div class="panel-header">
+            <div class="panel-title">Ricarica il tuo Conto</div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text2); margin-bottom:24px; line-height:1.65;">
+            Aggiungi fondi al tuo conto AuraBanca in modo sicuro tramite carta di credito o debito.
+            Il pagamento è gestito da <strong style="color:var(--text);">Stripe</strong> — leader mondiale nei pagamenti digitali.
+          </p>
+
+          <div class="alert" id="depositAlert"></div>
+
+          <!-- Importi rapidi -->
+          <div style="margin-bottom:20px;">
+            <div class="form-label" style="display:block; margin-bottom:10px;">Importo da ricaricare</div>
+            <div class="quick-amounts" id="quickAmounts">
+              <button class="amount-btn" onclick="selectAmount(100)">€100</button>
+              <button class="amount-btn" onclick="selectAmount(250)">€250</button>
+              <button class="amount-btn" onclick="selectAmount(500)">€500</button>
+              <button class="amount-btn" onclick="selectAmount(1000)">€1.000</button>
+              <button class="amount-btn" onclick="selectAmount(2500)">€2.500</button>
+              <button class="amount-btn active-amount" onclick="selectAmount(0)" id="customAmountBtn">Importo personalizzato</button>
+            </div>
+          </div>
+
+          <div class="form-group" id="customAmountField">
+            <label class="form-label">Importo personalizzato (€)</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">€</span>
+              <input type="number" class="form-input" id="depositAmount" placeholder="0,00" min="10" max="50000" step="1"/>
+            </div>
+            <div style="font-size:0.72rem; color:var(--text3); margin-top:5px;">Minimo €10 — Massimo €50.000 per transazione</div>
+          </div>
+
+          <button class="btn btn-primary btn-full btn-lg" id="depositBtn" onclick="handleDeposit()">
+            <span id="depositBtnText">💳 Procedi al Pagamento Sicuro</span>
+            <div class="spinner" id="depositSpinner" style="display:none;"></div>
+          </button>
+
+          <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:var(--text3); font-size:0.75rem;">
+            <span>🔒</span> Pagamento protetto da Stripe · SSL 256-bit
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: ESTRATTI CONTO                               -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="content-section" id="section-statements">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Estratti Conto</div>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text2); margin-bottom:24px; line-height:1.65;">
+          Scarica i tuoi estratti conto mensili in formato PDF. I documenti sono disponibili dal momento dell'apertura del conto.
+        </p>
+
+        <!-- Generatore estratto personalizzato -->
+        <div style="background:var(--surf); border:1px solid var(--border2); border-radius:var(--r-md); padding:20px; margin-bottom:24px;">
+          <div style="font-size:0.82rem; font-weight:600; color:var(--text2); margin-bottom:14px; text-transform:uppercase; letter-spacing:0.05em;">Genera estratto personalizzato</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Da</label>
+              <input type="date" class="form-input" id="stmtFrom"/>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">A</label>
+              <input type="date" class="form-input" id="stmtTo"/>
+            </div>
+            <button class="btn btn-primary" onclick="generateStatement()" id="stmtBtn">
+              <span id="stmtBtnText">📄 Genera PDF</span>
+              <div class="spinner" id="stmtSpinner" style="display:none;"></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista estratti mensili -->
+        <div style="font-size:0.82rem; font-weight:600; color:var(--text2); margin-bottom:14px; text-transform:uppercase; letter-spacing:0.05em;">Estratti mensili</div>
+        <div id="statementsList">
+          <div class="loading-zone"><div class="spinner"></div> Caricamento…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- SEZIONE: SICUREZZA                                     -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <section class="content-section" id="section-security">
+
+      <!-- Info profilo -->
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-header">
+          <div class="panel-title">Profilo e Impostazioni</div>
+        </div>
+        <div class="profile-grid">
+          <div>
+            <div class="profile-avatar-big" id="profileAvatarBig">MR</div>
+          </div>
+          <div style="flex:1;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;" id="profileInfo">
+              <div class="form-group">
+                <label class="form-label">Nome</label>
+                <input type="text" class="form-input" id="profileFirstName" readonly/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cognome</label>
+                <input type="text" class="form-input" id="profileLastName" readonly/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" id="profileEmail" readonly/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Telefono</label>
+                <input type="text" class="form-input" id="profilePhone" readonly/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cambio password -->
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-header">
+          <div class="panel-title">Cambia Password</div>
+        </div>
+        <div class="alert" id="pwdChangeAlert"></div>
+        <div style="max-width:400px;">
+          <div class="form-group">
+            <label class="form-label">Password attuale</label>
+            <input type="password" class="form-input" id="currentPwd" placeholder="••••••••"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nuova password</label>
+            <input type="password" class="form-input" id="newPwd" placeholder="Minimo 8 caratteri"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Conferma nuova password</label>
+            <input type="password" class="form-input" id="confirmNewPwd" placeholder="Ripeti la nuova password"/>
+          </div>
+          <button class="btn btn-primary" onclick="handleChangePassword()" id="changePwdBtn">
+            <span id="changePwdTxt">Aggiorna Password</span>
+            <div class="spinner" id="changePwdSpin" style="display:none;"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Autenticazione 2FA -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Autenticazione a Due Fattori (2FA)</div>
+          <span class="badge" id="twoFaBadge">Caricamento…</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text2); line-height:1.65; margin-bottom:20px; max-width:480px;">
+          Attivando il 2FA, ogni accesso al tuo conto richiederà un codice aggiuntivo generato dalla tua app di autenticazione (Google Authenticator, Authy, ecc.).
+        </p>
+        <div id="twoFaContent">
+          <div class="loading-zone"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODALE: CONFERMA BONIFICO                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="transferModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('transferModal')">✕</button>
+    <div style="text-align:center; margin-bottom:20px;">
+      <div style="font-size:2rem; margin-bottom:8px;">→</div>
+      <div class="modal-title">Conferma Bonifico</div>
+      <div class="modal-subtitle">Verifica i dati prima di procedere. Questa operazione non è reversibile.</div>
+    </div>
+    <div class="confirm-summary" id="transferSummary"></div>
+    <div style="display:flex; gap:12px; margin-top:24px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('transferModal')">Annulla</button>
+      <button class="btn btn-primary" style="flex:1;" id="confirmTransferBtn" onclick="confirmTransfer()">
+        <span id="confirmTransferTxt">Conferma e Invia</span>
+        <div class="spinner" id="confirmTransferSpin" style="display:none;"></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODALE: RICHIESTA PRESTITO                                 -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="loanModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('loanModal')">✕</button>
+    <div style="font-size:1.5rem; margin-bottom:4px;">🏦</div>
+    <div class="modal-title">Richiedi un Prestito</div>
+    <div class="modal-subtitle">Compila il modulo per richiedere il tuo prestito personale.</div>
+    <div class="alert" id="loanAlert"></div>
+    <div class="form-group">
+      <label class="form-label">Importo richiesto (€)</label>
+      <div class="input-icon-wrap">
+        <span class="input-icon">€</span>
+        <input type="number" class="form-input" id="loanAmount" placeholder="5.000" min="500" max="50000"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Durata (mesi)</label>
+      <select class="form-select" id="loanDuration">
+        <option value="6">6 mesi</option>
+        <option value="12">12 mesi</option>
+        <option value="24" selected>24 mesi</option>
+        <option value="36">36 mesi</option>
+        <option value="48">48 mesi</option>
+        <option value="60">60 mesi</option>
+        <option value="84">84 mesi</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Motivazione</label>
+      <select class="form-select" id="loanPurpose">
+        <option value="personal">Spese personali</option>
+        <option value="home">Ristrutturazione casa</option>
+        <option value="car">Acquisto veicolo</option>
+        <option value="education">Formazione / Istruzione</option>
+        <option value="business">Attività commerciale</option>
+        <option value="other">Altro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Dettagli aggiuntivi (facoltativo)</label>
+      <textarea class="form-textarea" id="loanNotes" placeholder="Descrivi brevemente l'utilizzo del prestito…"></textarea>
+    </div>
+    <!-- Riepilogo rata stimata -->
+    <div style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.15); border-radius:var(--r-md); padding:14px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:0.82rem; color:var(--text2);">Rata mensile stimata:</span>
+      <strong style="color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:1.2rem;" id="loanModalRate">€ —</strong>
+    </div>
+    <button class="btn btn-primary btn-full" id="loanSubmitBtn" onclick="handleLoanRequest()">
+      <span id="loanSubmitTxt">Invia Richiesta</span>
+      <div class="spinner" id="loanSubmitSpin" style="display:none;"></div>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODALE: SETUP 2FA                                          -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="setup2faModal">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" onclick="closeModal('setup2faModal')">✕</button>
+    <div class="modal-title">Attiva il 2FA</div>
+    <div class="modal-subtitle">Scansiona il codice QR con la tua app di autenticazione, poi inserisci il codice a 6 cifre per confermare.</div>
+    <div style="text-align:center; margin:20px 0;">
+      <div id="qrCodeContainer" style="display:inline-block; padding:12px; background:#fff; border-radius:12px;">
+        <div class="loading-zone" style="width:150px; height:150px; padding:0; display:flex; align-items:center; justify-content:center;">
+          <div class="spinner"></div>
+        </div>
+      </div>
+      <div style="margin-top:12px; font-size:0.75rem; color:var(--text3);">
+        Oppure inserisci manualmente il codice:
+        <div id="secretKey" style="font-family:monospace; color:var(--gold); font-size:0.8rem; margin-top:4px; word-break:break-all;"></div>
+      </div>
+    </div>
+    <div class="alert" id="setup2faAlert"></div>
+    <div class="form-group">
+      <label class="form-label">Codice di verifica (6 cifre)</label>
+      <input type="text" class="otp-input" id="setup2faCode" placeholder="000000" maxlength="6" inputmode="numeric"/>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="confirmEnable2FA()" id="confirm2faBtn">
+      <span id="confirm2faTxt">Verifica e Attiva</span>
+      <div class="spinner" id="confirm2faSpin" style="display:none;"></div>
+    </button>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
